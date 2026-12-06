@@ -1,0 +1,311 @@
+.cinematic-opening-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-bg-deep);
+}
+
+.cinematic-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 540px;
+  overflow: hidden;
+  background: radial-gradient(
+      ellipse at 70% 25%,
+      rgba(195, 160, 100, 0.14) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      175deg,
+      #234637 0%,
+      #1b2e26 38%,
+      #2b1a17 75%,
+      #1a1210 100%
+    );
+}
+
+.cinematic-media-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-media);
+}
+
+.cinematic-poster,
+.cinematic-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.cinematic-video {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.cinematic-video.is-ready {
+  opacity: 1;
+}
+
+/* Soft edge vignette to focus attention without washing out footage */
+.cinematic-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scrim);
+  pointer-events: none;
+  background: radial-gradient(
+      ellipse at center,
+      transparent 48%,
+      rgba(16, 11, 10, 0.36) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(16, 11, 10, 0.32) 0%,
+      transparent 26%,
+      transparent 72%,
+      rgba(16, 11, 10, 0.48) 100%
+    );
+}
+
+/* Stage A: Arrival */
+.stage-arrival {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-typography);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.75rem, 5vh, 3.25rem) 1.5rem;
+  pointer-events: none;
+  text-align: center;
+}
+
+.arrival-monogram {
+  font-family: var(--font-editorial);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--color-gold-hairline);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.arrival-quote-zone {
+  position: relative;
+  padding: 1.25rem 2rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 11, 10, 0.44) 0%,
+    rgba(16, 11, 10, 0.18) 55%,
+    transparent 78%
+  );
+}
+
+.arrival-intro {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.025em;
+  color: var(--color-ivory);
+  max-width: 22ch;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.68), 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-text-ivory-muted);
+}
+
+.scroll-indicator-label {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.scroll-indicator-line {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-antique-gold),
+    transparent
+  );
+  animation: scroll-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes scroll-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.6);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+}
+
+/* Stage D: Grand Reveal */
+.stage-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-typography);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  pointer-events: none;
+  text-align: center;
+  opacity: 0;
+}
+
+.reveal-backdrop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.75rem 2.5rem;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 11, 10, 0.48) 0%,
+    rgba(16, 11, 10, 0.2) 56%,
+    transparent 80%
+  );
+}
+
+.reveal-families {
+  font-family: var(--font-ui);
+  font-size: clamp(0.68rem, 0.95vw, 0.78rem);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-text-ivory-muted);
+  margin-bottom: 0.7rem;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+}
+
+.reveal-names {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.85rem, 4.2vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  color: var(--color-ivory);
+  max-width: 18ch;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.reveal-ampersand {
+  font-style: italic;
+  color: var(--color-antique-gold);
+  margin: 0 0.2em;
+  font-weight: 400;
+}
+
+.reveal-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  width: min(190px, 48vw);
+}
+
+.reveal-flourish-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-antique-gold),
+    transparent
+  );
+}
+
+.reveal-flourish-diamond {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  border: 1px solid var(--color-antique-gold);
+}
+
+.reveal-theme {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1rem, 1.75vw, 1.35rem);
+  font-weight: 400;
+  color: var(--color-ivory);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.68);
+}
+
+.reveal-marathi {
+  font-family: var(--font-marathi);
+  font-size: clamp(1.1rem, 1.9vw, 1.45rem);
+  color: var(--color-antique-gold);
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.68);
+}
+
+.reveal-continue {
+  position: absolute;
+  bottom: clamp(1.5rem, 4.5vh, 2.75rem);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-text-ivory-muted);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* Discreet Skip Intro */
+.skip-intro-btn {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: var(--z-controls);
+  padding: 0.42rem 0.85rem;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  border: 1px solid var(--color-gold-hairline);
+  background-color: rgba(16, 11, 10, 0.48);
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.skip-intro-btn:hover,
+.skip-intro-btn:focus-visible {
+  border-color: var(--color-antique-gold);
+  outline: none;
+}
+
+.skip-intro-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Reduced motion static presentation */
+.cinematic-opening-wrapper.is-reduced-motion .stage-arrival {
+  display: none;
+}
+
+.cinematic-opening-wrapper.is-reduced-motion .stage-reveal {
+  opacity: 1;
+}

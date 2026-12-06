@@ -1,0 +1,516 @@
+.road-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #f7efdf;
+  color: #142d25;
+}
+
+.road-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 620px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 3.5vh, 2.75rem) 0 clamp(1.25rem, 3vh, 2rem);
+  background-color: #f7efdf;
+}
+
+/* Top Editorial Header (Stationary during horizontal scroll) */
+.road-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 clamp(1.5rem, 5vw, 4.5rem);
+  flex-shrink: 0;
+}
+
+.road-heading-group {
+  max-width: 72vw;
+}
+
+.road-supporting {
+  font-family: var(--font-ui);
+  font-size: clamp(0.68rem, 0.9vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #681e2d;
+  margin-bottom: 0.35rem;
+}
+
+.road-heading {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: clamp(1.85rem, 4.2vw, 3.8rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: #142d25;
+}
+
+.road-intro-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.road-intro {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+  color: #4a3f3b;
+}
+
+.road-demo-notice {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(104, 30, 45, 0.65);
+}
+
+/* Navigation Controls & Progress */
+.road-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.road-progress-text {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: #681e2d;
+  min-width: 4.5ch;
+  text-align: center;
+}
+
+.road-arrow-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #c3a064;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #142d25;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.road-arrow-btn:hover:not(:disabled),
+.road-arrow-btn:focus-visible:not(:disabled) {
+  background-color: rgba(195, 160, 100, 0.16);
+  outline: none;
+}
+
+.road-arrow-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+/* Horizontal Track Viewport */
+.road-track-viewport {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.road-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 0 clamp(1.5rem, 5vw, 4.5rem);
+  will-change: transform;
+}
+
+/* Real Winding Illustrated Charcoal Road (#303530) */
+.wedding-road-rail {
+  position: absolute;
+  top: 28px;
+  left: clamp(1.5rem, 5vw, 4.5rem);
+  right: clamp(1.5rem, 5vw, 4.5rem);
+  height: 58px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wedding-road-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wedding-road-baraat {
+  position: absolute;
+  top: -18px;
+  left: clamp(1.5rem, 5vw, 4.5rem);
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.wedding-road-couple {
+  position: absolute;
+  top: -4px;
+  left: clamp(1.5rem, 5vw, 4.5rem);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.event-mandap-landmark {
+  position: absolute;
+  top: -32px;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.road-home-landmark {
+  position: relative;
+  flex-shrink: 0;
+  width: 170px;
+  padding-top: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Final Couple Photo Finale Below Timeline */
+.road-finale-section {
+  background-color: #f7efdf;
+  padding: clamp(3.5rem, 8vh, 6rem) 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-top: 1px solid rgba(195, 160, 100, 0.25);
+}
+
+.road-finale-label {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #142d25;
+  margin-bottom: 1.75rem;
+}
+
+.road-finale-frame {
+  width: min(680px, 90vw);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid rgba(195, 160, 100, 0.45);
+  box-shadow: 0 22px 54px rgba(20, 45, 37, 0.12);
+}
+
+.road-finale-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  display: block;
+}
+
+/* Single Event Module */
+.event-module {
+  position: relative;
+  width: clamp(330px, 41vw, 540px);
+  flex-shrink: 0;
+  padding-top: 86px;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-major-tick {
+  position: absolute;
+  top: 46px;
+  left: 5px;
+  width: 1px;
+  height: 24px;
+  background-color: #c3a064;
+}
+
+.event-node {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #c3a064;
+  background-color: #f7efdf;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.event-module.is-active .event-node {
+  transform: scale(1.28);
+  background-color: #c3a064;
+}
+
+.event-module.is-main-ceremony .event-node {
+  width: 13px;
+  height: 13px;
+  top: 51px;
+  border-color: #681e2d;
+}
+
+.event-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.event-date-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.event-day {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #681e2d;
+}
+
+.event-date {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: #5b4843;
+}
+
+.event-titles {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.event-title-en {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 2.2vw, 2.05rem);
+  font-weight: 500;
+  color: #142d25;
+  line-height: 1.1;
+  transition: color 0.3s ease;
+}
+
+.event-module.is-active .event-title-en {
+  color: #681e2d;
+}
+
+.event-title-mr {
+  font-family: var(--font-marathi);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  color: #8a6d3b;
+}
+
+.event-description {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #3d3330;
+  min-height: 1.6em;
+  max-width: 44ch;
+}
+
+.event-explore-btn {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #681e2d;
+  border-bottom: 1px solid rgba(195, 160, 100, 0.55);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.event-explore-btn:hover,
+.event-explore-btn:focus-visible {
+  color: #142d25;
+  border-color: #142d25;
+  outline: none;
+}
+
+/* Photograph: directly beneath info, sharp rectangular 4:3, fits laptop viewport */
+.event-photo-btn {
+  margin-top: 18px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 36vh;
+  overflow: hidden;
+  display: block;
+  text-align: left;
+  position: relative;
+  background-color: #e6dcc8;
+}
+
+.event-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-module.is-active .event-photo-img {
+  transform: scale(1.025);
+}
+
+.event-photo-btn:hover .event-photo-img {
+  transform: scale(1.035);
+}
+
+.event-photo-hint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background-color: rgba(247, 239, 223, 0.9);
+  color: #142d25;
+}
+
+/* Event Details Modal */
+.event-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(20, 45, 37, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.event-modal-panel {
+  background-color: #f7efdf;
+  color: #142d25;
+  width: min(560px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid #c3a064;
+  position: relative;
+}
+
+.event-modal-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(195, 160, 100, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #142d25;
+}
+
+.event-modal-title-en {
+  font-family: var(--font-editorial);
+  font-size: 2.1rem;
+  font-weight: 500;
+  color: #142d25;
+  margin-bottom: 0.25rem;
+}
+
+.event-modal-title-mr {
+  font-family: var(--font-marathi);
+  font-size: 1.25rem;
+  color: #681e2d;
+  margin-bottom: 1.25rem;
+}
+
+.event-modal-details {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(195, 160, 100, 0.35);
+  border-bottom: 1px solid rgba(195, 160, 100, 0.35);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.event-modal-row strong {
+  font-weight: 500;
+  color: #681e2d;
+  margin-right: 0.5rem;
+}
+
+.event-modal-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #3d3330;
+}
+
+/* Mobile Layout */
+@media (max-width: 767px) {
+  .road-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .road-heading-group {
+    max-width: 100%;
+  }
+
+  .road-track {
+    gap: 20px;
+  }
+
+  .event-module {
+    width: 82vw;
+  }
+
+  .event-photo-btn {
+    max-height: 34vh;
+  }
+}
+
+/* Reduced Motion Fallback */
+.road-wrapper.is-reduced-motion .road-stage {
+  height: auto;
+  overflow: visible;
+}
+
+.road-wrapper.is-reduced-motion .road-track-viewport {
+  overflow-x: auto;
+  padding-bottom: 1.5rem;
+}
+
+.road-wrapper.is-reduced-motion .road-controls {
+  display: none;
+}

@@ -1,0 +1,63 @@
+.sunlight-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-sunlight);
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.sunlight-corner-glow {
+  position: absolute;
+  top: -22%;
+  right: -16%;
+  width: 58vmax;
+  height: 58vmax;
+  background: radial-gradient(
+    circle at 75% 25%,
+    rgba(255, 252, 245, 0.11) 0%,
+    rgba(247, 239, 223, 0.045) 30%,
+    rgba(247, 239, 223, 0.01) 55%,
+    transparent 74%
+  );
+  opacity: 0.65;
+}
+
+.sunlight-haze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    225deg,
+    rgba(255, 252, 246, 0.035) 0%,
+    transparent 45%
+  );
+  opacity: 0.5;
+}
+
+.sunlight-overlay.is-animated .sunlight-corner-glow {
+  animation: sunlight-breathe 12s ease-in-out infinite alternate;
+}
+
+.sunlight-overlay.is-animated .sunlight-haze {
+  animation: sunlight-haze-shift 16s ease-in-out infinite alternate;
+}
+
+@keyframes sunlight-breathe {
+  0% {
+    opacity: 0.52;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0.78;
+    transform: scale(1.03) translate3d(-1%, 1%, 0);
+  }
+}
+
+@keyframes sunlight-haze-shift {
+  0% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0.65;
+  }
+}

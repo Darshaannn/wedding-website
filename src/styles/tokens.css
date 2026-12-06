@@ -1,0 +1,27 @@
+:root {
+  /* Master Colour Palette */
+  --color-wine-red: #681e2d;
+  --color-paithani-green: #234637;
+  --color-antique-gold: #c3a064;
+  --color-ivory: #f7efdf;
+  --color-marigold: #c98536;
+
+  /* Semantic Surfaces & Text */
+  --color-bg-deep: #1a1210;
+  --color-text-ivory: #f7efdf;
+  --color-text-ivory-muted: rgba(247, 239, 223, 0.78);
+  --color-gold-hairline: rgba(195, 160, 100, 0.42);
+
+  /* Typography */
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-marathi: 'Tiro Devanagari Marathi', serif;
+
+  /* Z-index layers */
+  --z-media: 1;
+  --z-scrim: 2;
+  --z-sunlight: 3;
+  --z-leaves: 4;
+  --z-typography: 5;
+  --z-controls: 10;
+}

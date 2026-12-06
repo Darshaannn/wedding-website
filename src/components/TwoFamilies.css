@@ -1,0 +1,239 @@
+.families-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #f7efdf;
+  color: #142d25;
+}
+
+.families-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  padding: clamp(3rem, 6vh, 4.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #f7efdf;
+}
+
+.families-header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4.5vh, 3.25rem);
+}
+
+.families-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #681e2d;
+  margin-bottom: 0.65rem;
+}
+
+.families-heading {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: clamp(2rem, 4.6vw, 4.1rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: #142d25;
+}
+
+.families-subheading {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: #5b4843;
+  margin-top: 0.65rem;
+}
+
+/* Two Heritage Windows Grid */
+.families-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  width: min(1120px, 100%);
+}
+
+.family-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  will-change: transform;
+}
+
+/* Heritage Wada Window Frame */
+.wada-window {
+  position: relative;
+  width: min(340px, 100%);
+  aspect-ratio: 4 / 5;
+  background-color: #3d2518;
+  padding: 16px 14px 14px;
+  border: 2px solid #c3a064;
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 0.45),
+    0 20px 44px rgba(20, 45, 37, 0.14);
+  perspective: 1200px;
+}
+
+/* Mogra & Marigold Toran SVG at top of window */
+.wada-toran {
+  position: absolute;
+  top: -10px;
+  left: 8px;
+  right: 8px;
+  height: 24px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.wada-photo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #241816;
+}
+
+.wada-family-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  display: block;
+  will-change: transform;
+}
+
+/* 3D Hinged Wooden Shutters */
+.wada-shutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(135deg, #4b2d1d 0%, #362014 100%);
+  border: 1px solid rgba(195, 160, 100, 0.55);
+  z-index: 4;
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+  will-change: transform;
+}
+
+.wada-shutter::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(195, 160, 100, 0.35);
+}
+
+.wada-shutter--left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.wada-shutter--right {
+  right: 0;
+  transform-origin: right center;
+}
+
+/* Family Info Beneath Window */
+.family-info {
+  margin-top: 1.25rem;
+  opacity: 0;
+}
+
+.family-title-en {
+  font-family: var(--font-editorial);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #142d25;
+}
+
+.family-title-mr {
+  font-family: var(--font-marathi);
+  font-size: 1.05rem;
+  color: #681e2d;
+  margin-bottom: 0.45rem;
+}
+
+.family-parents {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: #3d3330;
+  line-height: 1.5;
+}
+
+/* Center Blessing Seal (आशीर्वाद) */
+.families-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  opacity: 0;
+  padding: 0.75rem;
+}
+
+.seal-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1px solid #c3a064;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f7efdf;
+  box-shadow: 0 0 0 4px rgba(195, 160, 100, 0.14);
+}
+
+.seal-marathi {
+  font-family: var(--font-marathi);
+  font-size: 1.15rem;
+  color: #681e2d;
+}
+
+.seal-caption {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: #5b4843;
+  max-width: 16ch;
+}
+
+.families-finale-msg {
+  margin-top: clamp(1.75rem, 4vh, 2.75rem);
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  color: #142d25;
+  text-align: center;
+  opacity: 0;
+}
+
+@media (max-width: 820px) {
+  .families-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .wada-window {
+    width: min(290px, 82vw);
+  }
+}
+
+.families-wrapper.is-reduced-motion .wada-shutter {
+  display: none;
+}
+
+.families-wrapper.is-reduced-motion .family-info,
+.families-wrapper.is-reduced-motion .families-seal,
+.families-wrapper.is-reduced-motion .families-finale-msg {
+  opacity: 1;
+}

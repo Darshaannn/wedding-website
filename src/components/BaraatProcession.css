@@ -1,0 +1,144 @@
+.baraat-container {
+  position: relative;
+  width: 340px;
+  height: 112px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.baraat-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Inner living micro-animation loops */
+.baraat-horse-body {
+  transform-origin: 255px 56px;
+  animation: horse-stride 0.9s ease-in-out infinite;
+}
+
+.baraat-horse-head {
+  transform-origin: 282px 38px;
+  animation: horse-head-bob 0.9s ease-in-out infinite;
+}
+
+.baraat-horse-tail {
+  transform-origin: 224px 48px;
+  animation: horse-tail-sway 1.4s ease-in-out infinite alternate;
+}
+
+.baraat-leg-front {
+  transform-origin: 274px 62px;
+  animation: leg-swing-a 0.9s ease-in-out infinite;
+}
+
+.baraat-leg-back {
+  transform-origin: 234px 62px;
+  animation: leg-swing-b 0.9s ease-in-out infinite;
+}
+
+.baraat-groom-torso {
+  transform-origin: 255px 38px;
+  animation: groom-bounce 0.9s ease-in-out infinite;
+}
+
+.baraat-chhatri {
+  transform-origin: 200px 58px;
+  animation: chhatri-sway 1.6s ease-in-out infinite alternate;
+}
+
+.baraat-dhol-arm {
+  transform-origin: 148px 46px;
+  animation: dhol-beat 0.45s ease-in-out infinite alternate;
+}
+
+.baraat-dhol-player {
+  animation: step-bounce 0.9s ease-in-out infinite;
+}
+
+.baraat-shehnai-player {
+  animation: step-bounce 0.9s ease-in-out 0.2s infinite;
+}
+
+.baraat-dancer-1 {
+  transform-origin: 72px 62px;
+  animation: dancer-joy 0.85s ease-in-out infinite;
+}
+
+.baraat-dancer-2 {
+  transform-origin: 32px 62px;
+  animation: dancer-joy 0.85s ease-in-out 0.42s infinite;
+}
+
+.baraat-petal {
+  animation: petal-drift 2.4s ease-in-out infinite;
+}
+
+@keyframes horse-stride {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes horse-head-bob {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+@keyframes horse-tail-sway {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(7deg); }
+}
+
+@keyframes leg-swing-a {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@keyframes leg-swing-b {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+@keyframes groom-bounce {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(1.5deg); }
+}
+
+@keyframes chhatri-sway {
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(2.5deg); }
+}
+
+@keyframes dhol-beat {
+  0% { transform: rotate(-14deg); }
+  100% { transform: rotate(12deg); }
+}
+
+@keyframes step-bounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes dancer-joy {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(3deg); }
+}
+
+@keyframes petal-drift {
+  0% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.85; }
+  100% { transform: translate(-18px, 14px) rotate(45deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baraat-container * {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .baraat-container {
+    width: 260px;
+    height: 70px;
+  }
+}
