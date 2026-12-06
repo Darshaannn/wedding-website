@@ -12,6 +12,13 @@ export function BackgroundAudio({ src }: BackgroundAudioProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRafRef = useRef<number>(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [showPrompt, setShowPrompt] = useState(() => {
+    try {
+      return !sessionStorage.getItem('wedding_audio_prompted');
+    } catch {
+      return true;
+    }
+  });
 
   const fadeTo = (audio: HTMLAudioElement, target: number, durationMs: number) => {
     cancelAnimationFrame(fadeRafRef.current);
@@ -118,10 +125,117 @@ export function BackgroundAudio({ src }: BackgroundAudioProps) {
     }
   };
 
+  const handleEnterWithMusic = async () => {
+    setShowPrompt(false);
+    try {
+      sessionStorage.setItem('wedding_audio_prompted', '1');
+    } catch {
+      // ignore
+    }
+    const audio = audioRef.current;
+    if (!audio) return;
+    try {
+      audio.volume = 0;
+      await audio.play();
+      setIsPlaying(true);
+      fadeTo(audio, TARGET_VOLUME, FADE_DURATION_MS);
+      localStorage.setItem(AUDIO_PREF_KEY, 'false');
+    } catch {
+      setIsPlaying(false);
+    }
+  };
+
+  const handleContinueSilent = () => {
+    setShowPrompt(false);
+    try {
+      sessionStorage.setItem('wedding_audio_prompted', '1');
+      localStorage.setItem(AUDIO_PREF_KEY, 'true');
+    } catch {
+      // ignore
+    }
+  };
+
   if (!src) return null;
 
   return (
-    <button
+    <>
+      {showPrompt && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sound preference"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 70,
+            backgroundColor: 'rgba(16, 28, 23, 0.88)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.5rem',
+            textAlign: 'center',
+          }}
+        >
+          <p
+            style={{
+              fontFamily: 'var(--font-editorial)',
+              fontSize: '1.15rem',
+              letterSpacing: '0.28em',
+              color: '#C3A064',
+              marginBottom: '0.5rem',
+            }}
+          >
+            A &amp; S
+          </p>
+          <p
+            lang="mr"
+            style={{
+              fontFamily: 'var(--font-marathi)',
+              fontSize: '1.5rem',
+              color: '#F7EFDF',
+              marginBottom: '1.75rem',
+            }}
+          >
+            ऋणानुबंध
+          </p>
+          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <button
+              type="button"
+              onClick={handleEnterWithMusic}
+              style={{
+                padding: '0.75rem 1.5rem',
+                backgroundColor: '#681E2D',
+                color: '#F7EFDF',
+                border: '1px solid #C3A064',
+                fontFamily: 'var(--font-ui)',
+                fontSize: '0.74rem',
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Enter with Music
+            </button>
+            <button
+              type="button"
+              onClick={handleContinueSilent}
+              style={{
+                padding: '0.75rem 1.5rem',
+                border: '1px solid rgba(195, 160, 100, 0.5)',
+                color: '#F7EFDF',
+                fontFamily: 'var(--font-ui)',
+                fontSize: '0.74rem',
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Continue without Sound
+            </button>
+          </div>
+        </div>
+      )}
+
+      <button
       type="button"
       onClick={toggleAudio}
       aria-label={isPlaying ? 'Mute background music' : 'Play background music'}
@@ -169,5 +283,6 @@ export function BackgroundAudio({ src }: BackgroundAudioProps) {
         }}
       />
     </button>
+    </>
   );
 }

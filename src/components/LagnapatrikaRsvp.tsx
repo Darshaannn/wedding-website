@@ -416,14 +416,32 @@ export function LagnapatrikaRsvp() {
             <br />
             {countdown.dateLabel} · {countdown.timeLabel}
           </p>
-          <button
-            type="button"
-            className="rsvp-secondary-btn"
-            style={{ color: '#F7EFDF', width: '100%' }}
-            disabled={!rsvp.mapUrl}
-          >
-            {rsvp.mapUrl ? 'Get Directions →' : 'Directions Available Soon'}
-          </button>
+          {rsvp.mapUrl ? (
+            <a
+              href={rsvp.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rsvp-secondary-btn"
+              style={{
+                color: '#F7EFDF',
+                width: '100%',
+                display: 'block',
+                textAlign: 'center',
+                textDecoration: 'none',
+              }}
+            >
+              Get Directions →
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="rsvp-secondary-btn"
+              style={{ color: '#F7EFDF', width: '100%' }}
+              disabled
+            >
+              Directions Available Soon
+            </button>
+          )}
         </aside>
       </div>
     </section>
