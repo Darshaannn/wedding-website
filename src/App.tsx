@@ -7,7 +7,7 @@ import { CinematicOpening } from './components/CinematicOpening';
 import { WhereItAllStarted } from './components/WhereItAllStarted';
 import { RoadToForever } from './components/RoadToForever';
 import { BloomingCountdown } from './components/BloomingCountdown';
-import { TwoFamilies } from './components/TwoFamilies';
+import { BlessingsWall } from './components/BlessingsWall';
 import { LagnapatrikaRsvp } from './components/LagnapatrikaRsvp';
 import { EditorialFooter } from './components/EditorialFooter';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
@@ -155,7 +155,7 @@ export function App() {
             ['where-it-all-started', 'Where It All Started'],
             ['road-to-forever', 'The Road to Forever'],
             ['wedding-countdown', 'Countdown'],
-            ['two-families', 'Two Families'],
+            ['blessings-wall', 'Blessings Wall'],
             ['rsvp', 'RSVP & Venue'],
           ].map(([id, label]) => (
             <button
@@ -183,8 +183,8 @@ export function App() {
       <WhereItAllStarted />
       <RoadToForever onModalOpenChange={handleModalOpenChange} />
       <BloomingCountdown />
-      <TwoFamilies />
       <LagnapatrikaRsvp />
+      <BlessingsWall />
       <EditorialFooter onNavigate={scrollToSection} onBackToTop={handleBackToTop} />
 
       <BackgroundAudio src={WEDDING_CONFIG.media.backgroundAudioSrc} />

@@ -1,0 +1,304 @@
+.blessings-section {
+  position: relative;
+  width: 100%;
+  background-color: #f7efdf;
+  color: #142d25;
+  padding: clamp(4rem, 8vh, 6.5rem) clamp(1rem, 4vw, 3.5rem);
+  overflow: hidden;
+}
+
+.blessings-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2rem;
+}
+
+.blessings-marathi {
+  font-family: var(--font-marathi);
+  font-size: 1.35rem;
+  color: #681e2d;
+  margin-bottom: 0.4rem;
+}
+
+.blessings-heading {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: clamp(2.1rem, 4.8vw, 4rem);
+  font-weight: 500;
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: #142d25;
+}
+
+.blessings-subheading {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  color: #5b4843;
+  margin-top: 0.65rem;
+}
+
+/* Central Banyan Tree Container */
+.wishing-tree-stage {
+  position: relative;
+  width: min(1160px, 90vw);
+  margin: 0 auto;
+}
+
+.wishing-tree-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hanging Blessing Notes positioned on branches */
+.blessing-card {
+  position: absolute;
+  width: 140px;
+  max-width: 150px;
+  height: 175px;
+  background-image: url('/assets/blessings/blessing-card.webp');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding: 48px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transform-origin: 50% -18px;
+  animation: note-sway 3.4s ease-in-out infinite alternate;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  z-index: 3;
+}
+
+.blessing-card--0 { top: 24%; left: 6%; animation-duration: 3.1s; }
+.blessing-card--1 { top: 38%; left: 22%; animation-duration: 3.7s; animation-delay: -1.2s; }
+.blessing-card--2 { top: 36%; right: 22%; animation-duration: 3.3s; animation-delay: -2.1s; }
+.blessing-card--3 { top: 27%; right: 6%; animation-duration: 3.9s; animation-delay: -0.7s; }
+
+.blessing-card:hover,
+.blessing-card:focus-visible {
+  animation-play-state: paused;
+  transform: scale(1.04);
+  z-index: 6;
+  outline: none;
+}
+
+@keyframes note-sway {
+  0% { transform: rotate(-6.5deg); }
+  100% { transform: rotate(6.5deg); }
+}
+
+.blessing-quote {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(0.66rem, 0.82vw, 0.78rem);
+  line-height: 1.32;
+  color: #241816;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blessing-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.4rem;
+  border-top: 1px solid rgba(195, 160, 100, 0.35);
+  padding-top: 0.35rem;
+}
+
+.blessing-author {
+  font-family: var(--font-ui);
+  font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+  font-weight: 500;
+  color: #142d25;
+}
+
+.blessing-relation {
+  font-family: var(--font-ui);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #681e2d;
+}
+
+.blessing-heart-btn {
+  padding: 0.2rem 0.45rem;
+  border: 1px solid rgba(195, 160, 100, 0.6);
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  color: #681e2d;
+  flex-shrink: 0;
+}
+
+.blessing-heart-btn.is-liked {
+  background-color: #681e2d;
+  color: #f7efdf;
+  border-color: #681e2d;
+}
+
+/* Controls */
+.blessing-cta-wrap {
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(2rem, 4vh, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.blessing-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.blessing-open-btn {
+  padding: 0.85rem 2rem;
+  background-color: #142d25;
+  color: #f7efdf;
+  border: 1px solid #c3a064;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.blessing-secondary-btn {
+  padding: 0.85rem 1.5rem;
+  border: 1px solid rgba(195, 160, 100, 0.7);
+  color: #142d25;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.blessing-form-card {
+  width: min(560px, 100%);
+  margin-top: 1rem;
+  background-color: #fdf9f1;
+  border: 1px solid #c3a064;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  text-align: left;
+  box-shadow: 0 20px 50px rgba(20, 45, 37, 0.12);
+}
+
+.blessing-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.blessing-input,
+.blessing-textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(195, 160, 100, 0.6);
+  background-color: #f7efdf;
+  color: #142d25;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.blessing-char-count {
+  font-size: 0.72rem;
+  color: #5b4843;
+  text-align: right;
+  margin-top: 0.25rem;
+}
+
+.blessing-submit-btn {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1.75rem;
+  background-color: #681e2d;
+  color: #f7efdf;
+  border: 1px solid #c3a064;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.blessing-toast {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #681e2d;
+}
+
+/* Modal */
+.blessing-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background-color: rgba(20, 45, 37, 0.76);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.blessing-modal-panel {
+  background-color: #fdf9f1;
+  color: #142d25;
+  width: min(520px, 100%);
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  border: 1px solid #c3a064;
+  position: relative;
+}
+
+.blessing-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(195, 160, 100, 0.6);
+  color: #142d25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blessing-card {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .wishing-tree-stage {
+    width: 100%;
+  }
+
+  .blessings-mobile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .blessing-card {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100%;
+    animation: none;
+  }
+
+  .blessing-form-row {
+    grid-template-columns: 1fr;
+  }
+}

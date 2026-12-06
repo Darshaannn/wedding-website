@@ -16,8 +16,8 @@ interface FrameSequenceCanvasProps {
   onFirstFrameReady?: () => void;
 }
 
-const MAX_CACHE_SIZE = 64;
-const MAX_CONCURRENT_LOADS = 4;
+const MAX_CACHE_SIZE = 96;
+const MAX_CONCURRENT_LOADS = 6;
 
 export function FrameSequenceCanvas({
   progressRef,
@@ -44,7 +44,8 @@ export function FrameSequenceCanvas({
     let lastWaterTick = 0;
     let firstFrameNotified = false;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobileViewport = window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.5 : 2);
     let viewW = window.innerWidth;
     let viewH = window.innerHeight;
 
@@ -96,7 +97,14 @@ export function FrameSequenceCanvas({
       const img = new Image();
       img.decoding = 'async';
       img.src = paths[idx];
-      img.onload = () => {
+      img.onload = async () => {
+        try {
+          if (typeof img.decode === 'function') {
+            await img.decode();
+          }
+        } catch {
+          // Ignore decode errors on aborted/evicted images
+        }
         loading.delete(idx);
         if (cancelled) return;
         cache.set(idx, img);
@@ -258,9 +266,10 @@ export function FrameSequenceCanvas({
         manifest = data;
         const isMobile = window.innerWidth < 768;
         paths = isMobile ? data.mobile.paths : data.desktop.paths;
-        // Priority load frame 0 and initial buffer
+        // Priority load frame 0..24 and evenly spaced keyframes across the timeline
         loadFrame(0);
-        for (let i = 1; i <= 8; i++) loadFrame(i);
+        for (let i = 1; i <= 24; i++) loadFrame(i);
+        for (let i = 28; i < paths.length; i += 8) loadFrame(i);
         rafId = requestAnimationFrame(renderLoop);
       })
       .catch(() => {
