@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -18,15 +18,17 @@ gsap.registerPlugin(ScrollTrigger);
 export function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [introComplete, setIntroComplete] = useState(false);
+  const [musicEnabled, setMusicEnabled] = useState(() => {
+    try {
+      const stored = localStorage.getItem('wedding_sound_muted');
+      return stored !== 'true';
+    } catch {
+      return false;
+    }
+  });
 
-  const handleIntroComplete = () => {
-    setIntroComplete(true);
-  };
-
+  // Initialize Lenis immediately on mount
   useEffect(() => {
-    if (!introComplete) return;
-
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
@@ -53,18 +55,31 @@ export function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [introComplete]);
+  }, []);
 
-  const handleModalOpenChange = (isOpen: boolean) => {
+  const handleIntroComplete = useCallback(() => {
+    // No longer needed - hero is always rendered as first section
+  }, []);
+
+  const handleMusicToggle = useCallback((enabled: boolean) => {
+    setMusicEnabled(enabled);
+    try {
+      localStorage.setItem('wedding_sound_muted', enabled ? 'false' : 'true');
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleModalOpenChange = useCallback((isOpen: boolean) => {
     if (!lenisRef.current) return;
     if (isOpen) {
       lenisRef.current.stop();
     } else {
       lenisRef.current.start();
     }
-  };
+  }, []);
 
-  const scrollToSection = (sectionId: string) => {
+  const scrollToSection = useCallback((sectionId: string) => {
     const target = document.getElementById(sectionId);
     if (!target) return;
     if (lenisRef.current) {
@@ -72,123 +87,128 @@ export function App() {
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
 
-  const handleBackToTop = () => {
+  const handleBackToTop = useCallback(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { duration: 1.2 });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
+  }, []);
 
   return (
-    <main style={{ overflow: introComplete ? 'visible' : 'hidden' }}>
-      {!introComplete ? (
-        <IntroLanding onIntroComplete={handleIntroComplete} />
-      ) : (
-        <>
-          <ScrollProgressBar />
-          <div
-            style={{
-              position: 'fixed',
-              top: '1.25rem',
-              left: '1.25rem',
-              zIndex: 45,
-              display: 'flex',
-              gap: '0.5rem',
-            }}
-          >
+    <main>
+      <ScrollProgressBar />
+      <div
+        style={{
+          position: 'fixed',
+          top: '1.25rem',
+          left: '1.25rem',
+          zIndex: 45,
+          display: 'flex',
+          gap: '0.5rem',
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-expanded={menuOpen}
+          aria-label="Toggle section navigation"
+          style={{
+            padding: '0.42rem 0.85rem',
+            fontFamily: 'var(--font-ui)',
+            fontSize: '0.68rem',
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: '#F7EFDF',
+            border: '1px solid rgba(195, 160, 100, 0.45)',
+            backgroundColor: 'rgba(16, 11, 10, 0.55)',
+          }}
+        >
+          Menu
+        </button>
+        <button
+          type="button"
+          onClick={() => scrollToSection('rsvp')}
+          aria-label="Jump to RSVP"
+          style={{
+            padding: '0.42rem 0.85rem',
+            fontFamily: 'var(--font-ui)',
+            fontSize: '0.68rem',
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: '#F7EFDF',
+            border: '1px solid rgba(195, 160, 100, 0.45)',
+            backgroundColor: 'rgba(16, 11, 10, 0.55)',
+          }}
+        >
+          RSVP
+        </button>
+      </div>
+      {menuOpen && (
+        <nav
+          aria-label="Section navigation"
+          style={{
+            position: 'fixed',
+            top: '3.6rem',
+            left: '1.25rem',
+            zIndex: 46,
+            backgroundColor: 'rgba(20, 45, 37, 0.96)',
+            border: '1px solid #C3A064',
+            padding: '0.75rem 1rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.55rem',
+          }}
+        >
+          {[
+            ['where-it-all-started', 'Where It All Started'],
+            ['road-to-forever', 'The Road to Forever'],
+            ['wedding-countdown', 'Countdown'],
+            ['blessings-wall', 'Blessings Wall'],
+            ['rsvp', 'RSVP & Venue'],
+          ].map(([id, label]) => (
             <button
+              key={id}
               type="button"
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-expanded={menuOpen}
-              aria-label="Toggle section navigation"
+              onClick={() => {
+                setMenuOpen(false);
+                scrollToSection(id);
+              }}
               style={{
-                padding: '0.42rem 0.85rem',
+                textAlign: 'left',
                 fontFamily: 'var(--font-ui)',
-                fontSize: '0.68rem',
-                letterSpacing: '0.18em',
+                fontSize: '0.75rem',
+                letterSpacing: '0.14em',
                 textTransform: 'uppercase',
                 color: '#F7EFDF',
-                border: '1px solid rgba(195, 160, 100, 0.45)',
-                backgroundColor: 'rgba(16, 11, 10, 0.55)',
               }}
             >
-              Menu
+              {label}
             </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('rsvp')}
-              aria-label="Jump to RSVP"
-              style={{
-                padding: '0.42rem 0.85rem',
-                fontFamily: 'var(--font-ui)',
-                fontSize: '0.68rem',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                color: '#F7EFDF',
-                border: '1px solid rgba(195, 160, 100, 0.45)',
-                backgroundColor: 'rgba(16, 11, 10, 0.55)',
-              }}
-            >
-              RSVP
-            </button>
-          </div>
-          {menuOpen && (
-            <nav
-              aria-label="Section navigation"
-              style={{
-                position: 'fixed',
-                top: '3.6rem',
-                left: '1.25rem',
-                zIndex: 46,
-                backgroundColor: 'rgba(20, 45, 37, 0.96)',
-                border: '1px solid #C3A064',
-                padding: '0.75rem 1rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.55rem',
-              }}
-            >
-              {[
-                ['where-it-all-started', 'Where It All Started'],
-                ['road-to-forever', 'The Road to Forever'],
-                ['wedding-countdown', 'Countdown'],
-                ['blessings-wall', 'Blessings Wall'],
-                ['rsvp', 'RSVP & Venue'],
-              ].map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    scrollToSection(id);
-                  }}
-                  style={{
-                    textAlign: 'left',
-                    fontFamily: 'var(--font-ui)',
-                    fontSize: '0.75rem',
-                    letterSpacing: '0.14em',
-                    textTransform: 'uppercase',
-                    color: '#F7EFDF',
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </nav>
-          )}
-          <WhereItAllStarted />
-          <RoadToForever onModalOpenChange={handleModalOpenChange} />
-          <BloomingCountdown />
-          <LagnapatrikaRsvp />
-          <BlessingsWall />
-          <EditorialFooter onNavigate={scrollToSection} onBackToTop={handleBackToTop} />
-
-          <BackgroundAudio src={WEDDING_CONFIG.media.backgroundAudioSrc} />
-        </>
+          ))}
+        </nav>
       )}
+
+      {/* Hero section - intro stays visible as first section after reveal */}
+      <section id="intro-hero" style={{ minHeight: '100dvh' }}>
+        <IntroLanding
+          onIntroComplete={handleIntroComplete}
+          onMusicToggle={handleMusicToggle}
+          musicEnabled={musicEnabled}
+        />
+      </section>
+
+      {/* Original website sections - rendered immediately, appear below hero */}
+      <WhereItAllStarted />
+      <RoadToForever onModalOpenChange={handleModalOpenChange} />
+      <BloomingCountdown />
+      <LagnapatrikaRsvp />
+      <BlessingsWall />
+      <EditorialFooter onNavigate={scrollToSection} onBackToTop={handleBackToTop} />
+
+      <BackgroundAudio src={WEDDING_CONFIG.media.backgroundAudioSrc} />
     </main>
   );
 }

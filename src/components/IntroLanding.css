@@ -1,13 +1,16 @@
-/* Intro Landing - Premium Miniature Wedding Intro */
-.intro-landing {
-  position: fixed;
-  inset: 0;
-  height: 100dvh;
+/* Intro Landing V2 - Premium Miniature Wedding Intro */
+.intro-hero {
+  position: relative;
+  min-height: 100dvh;
   width: 100%;
-  z-index: 100;
   background: var(--color-bg-deep);
   overflow: hidden;
   isolation: isolate;
+  z-index: 10;
+}
+
+.intro-hero.scroll-unlocked {
+  /* Scroll is now available; hero is a normal section */
 }
 
 .intro-loading {
@@ -33,26 +36,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* Stacked hero frames - GPU composited transforms only */
-.intro-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.intro-image--wide {
-  object-position: 50% 45%;
-}
-
-.intro-image--close {
-  object-position: 50% 45%;
-}
-
 /* Preview for invitation screen - softly blurred wide scene */
 .intro-preview {
   position: absolute;
@@ -61,25 +44,44 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 45%;
-  filter: blur(20px) brightness(0.4) saturate(0.7);
+  filter: blur(20px) brightness(0.35) saturate(0.6);
   opacity: 1;
   z-index: 1;
   will-change: opacity;
 }
 
-/* Soft scrim for legibility */
+/* Wide establishing shot - full miniature wedding scene (single image for camera push) */
+.intro-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: 0;
+  will-change: transform, opacity;
+  z-index: 2;
+}
+
+.intro-image--wide {
+  object-position: 50% 45%;
+}
+
+/* Soft scrim for legibility - only on invitation */
 .intro-scrim {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 3;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(16, 11, 10, 0.5) 0%,
-    rgba(16, 11, 10, 0.2) 35%,
+    rgba(16, 11, 10, 0.55) 0%,
+    rgba(16, 11, 10, 0.25) 35%,
     rgba(16, 11, 10, 0.15) 60%,
-    rgba(16, 11, 10, 0.6) 100%
+    rgba(16, 11, 10, 0.55) 100%
   );
+  opacity: 1;
+  transition: opacity 0.6s ease;
 }
 
 /* === SCREEN 01: Premium Invitation Cover === */
@@ -93,27 +95,94 @@
   text-align: center;
   padding: 2rem 1.5rem;
   z-index: 10;
+  pointer-events: auto;
 }
 
+/* Invitation panels - left and right decorative covers */
+.invitation-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(
+    145deg,
+    rgba(247, 242, 232, 0.98) 0%,
+    rgba(245, 238, 224, 0.95) 50%,
+    rgba(240, 232, 216, 0.98) 100%
+  );
+  box-shadow:
+    inset 1px 0 0 rgba(195, 160, 100, 0.15),
+    inset -1px 0 0 rgba(16, 11, 10, 0.05),
+    20px 0 60px -20px rgba(16, 11, 10, 0.4);
+  z-index: 12;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invitation-panel--left {
+  left: 0;
+  border-right: 1px solid rgba(195, 160, 100, 0.2);
+  transform-origin: left center;
+}
+
+.invitation-panel--right {
+  right: 0;
+  border-left: 1px solid rgba(195, 160, 100, 0.2);
+  transform-origin: right center;
+}
+
+.panel-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.panel-floral {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  opacity: 0.7;
+  filter: drop-shadow(0 4px 12px rgba(16, 11, 10, 0.15));
+}
+
+@media (max-width: 767px) {
+  .panel-floral {
+    max-width: 100px;
+  }
+}
+
+/* Central invitation content */
 .invitation-content {
   max-width: min(92vw, 720px);
   margin-bottom: clamp(2rem, 5vh, 3rem);
-  animation: invitation-fade-in 0.8s ease-out 0.3s both;
-}
-
-@keyframes invitation-fade-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  z-index: 15;
+  position: relative;
 }
 
 .invitation-monogram {
   font-family: var(--font-editorial);
   font-size: clamp(1.5rem, 4vw, 3rem);
-  letter-spacing: 0.45em;
-  text-indent: 0.45em;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
   color: var(--color-antique-gold);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   opacity: 0.95;
+  font-weight: 400;
+}
+
+.invitation-tagline {
+  font-family: var(--font-ui);
+  font-size: clamp(0.75rem, 1.8vw, 1rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-text-ivory-muted);
+  margin-bottom: 1rem;
+  opacity: 0.85;
 }
 
 .invitation-names {
@@ -123,23 +192,13 @@
   line-height: 1.15;
   color: var(--color-text-ivory);
   margin-bottom: 0.75rem;
-  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.5);
   text-wrap: balance;
 }
 
 .invitation-amp {
   font-style: italic;
   color: var(--color-antique-gold);
-}
-
-.invitation-subtitle {
-  font-family: var(--font-ui);
-  font-size: clamp(0.75rem, 1.8vw, 1.1rem);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--color-text-ivory);
-  margin-bottom: 0.5rem;
-  opacity: 0.9;
 }
 
 .invitation-meta {
@@ -149,6 +208,24 @@
   text-transform: uppercase;
   color: var(--color-text-ivory-muted);
   line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* Bottom controls: CTA + Music toggle */
+.invitation-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 15;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .invitation-controls {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
 }
 
 .invitation-cta {
@@ -160,16 +237,16 @@
   border: 1px solid rgba(195, 160, 100, 0.6);
   padding: 1rem 3rem;
   min-height: 48px;
-  background: rgba(16, 11, 10, 0.5);
+  min-width: 200px;
+  background: rgba(16, 11, 10, 0.6);
   backdrop-filter: blur(8px);
   transition: all 0.3s ease;
-  animation: invitation-fade-in 0.8s ease-out 0.5s both;
 }
 
 .invitation-cta:hover {
   border-color: var(--color-antique-gold);
   color: var(--color-antique-gold);
-  background: rgba(16, 11, 10, 0.7);
+  background: rgba(16, 11, 10, 0.8);
   transform: translateY(-2px);
 }
 
@@ -178,7 +255,56 @@
   outline-offset: 4px;
 }
 
-/* === Skip Intro - Always accessible === */
+/* Music toggle on invitation */
+.invitation-music-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-ivory-muted);
+  background: transparent;
+  border: 1px solid rgba(195, 160, 100, 0.4);
+  padding: 0.75rem 1.25rem;
+  min-height: 44px;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+.invitation-music-toggle:hover {
+  border-color: var(--color-antique-gold);
+  color: var(--color-antique-gold);
+  background: rgba(195, 160, 100, 0.08);
+}
+
+.invitation-music-toggle:focus-visible {
+  outline: 2px solid var(--color-antique-gold);
+  outline-offset: 3px;
+}
+
+.invitation-music-toggle.is-playing {
+  border-color: var(--color-antique-gold);
+  color: var(--color-antique-gold);
+  background: rgba(195, 160, 100, 0.12);
+}
+
+.music-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.music-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Skip Intro - accessible during reveal, fades after settled */
 .intro-skip {
   position: absolute;
   top: calc(1.5rem + env(safe-area-inset-top, 0px));
@@ -186,13 +312,13 @@
   font-family: var(--font-ui);
   font-size: 0.7rem;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: uppercase
   color: var(--color-text-ivory-muted);
   background: transparent;
   border: none;
   padding: 0.5rem 1rem;
   opacity: 0.7;
-  z-index: 15;
+  z-index: 20;
   transition: opacity 0.3s ease, color 0.3s ease;
 }
 
@@ -206,84 +332,99 @@
   outline-offset: 2px;
 }
 
-/* === Enter Celebration CTA === */
-.intro-enter-cta {
+.intro-skip.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* === Scroll Indicator === */
+.scroll-indicator {
   position: absolute;
-  bottom: calc(clamp(2rem, 6dvh, 4rem) + env(safe-area-inset-bottom, 0px));
+  bottom: calc(clamp(1.5rem, 4dvh, 3rem) + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--color-text-ivory);
-  border: 1px solid rgba(195, 160, 100, 0.65);
-  padding: 1rem 3rem;
-  min-height: 48px;
-  background: rgba(16, 11, 10, 0.6);
-  backdrop-filter: blur(10px);
-  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 15;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: all 0.4s ease;
+  transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease;
 }
 
-.intro-enter-cta.is-ready {
+.scroll-indicator.visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.intro-enter-cta:hover {
-  border-color: var(--color-antique-gold);
-  color: var(--color-antique-gold);
-  background: rgba(16, 11, 10, 0.8);
-  transform: translateX(-50%) translateY(-2px);
+.scroll-text {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-ivory);
+  opacity: 0.85;
+  white-space: nowrap;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
 }
 
-.intro-enter-cta:focus-visible {
-  outline: 2px solid var(--color-antique-gold);
-  outline-offset: 4px;
+.scroll-chevron {
+  animation: chevron-bounce 2s ease-in-out infinite;
+  color: var(--color-antique-gold);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes chevron-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
 }
 
 /* === Atmospheric Petals === */
 .intro-petals {
   position: absolute;
   inset: 0;
-  z-index: 8;
+  z-index: 5;
   pointer-events: none;
   overflow: hidden;
 }
 
 .petal {
   position: absolute;
-  top: -20px;
-  width: 12px;
-  height: 12px;
-  background: radial-gradient(ellipse at 30% 30%, rgba(255, 250, 245, 0.9), rgba(255, 220, 230, 0.7) 50%, rgba(255, 200, 215, 0.4));
+  top: -30px;
   border-radius: 50% 0 50% 0;
+  background: radial-gradient(
+    ellipse at 30% 30%,
+    rgba(255, 250, 245, 0.95),
+    rgba(255, 220, 230, 0.8) 40%,
+    rgba(255, 200, 215, 0.5) 70%
+  );
   animation: petal-fall linear infinite;
-  opacity: 0.8;
+  will-change: transform, opacity;
+  opacity: 0.85;
 }
 
 @keyframes petal-fall {
   0% {
-    transform: translateY(-20px) translateX(0) rotate(0deg);
+    transform: translateY(-30px) translateX(0) rotate(0deg) scale(1);
     opacity: 0;
   }
-  10% {
-    opacity: 0.8;
+  8% {
+    opacity: 0.85;
   }
-  90% {
-    opacity: 0.6;
+  92% {
+    opacity: 0.5;
   }
   100% {
-    transform: translateY(110vh) translateX(30px) rotate(720deg);
+    transform: translateY(115vh) translateX(var(--petal-drift, 40px)) rotate(720deg) scale(0.8);
     opacity: 0;
   }
 }
+
+/* Petal depth variation via different sizes and speeds handled inline */
 
 /* === Responsive: Mobile (≤767px) === */
 @media (max-width: 767px) {
@@ -291,17 +432,12 @@
     object-position: 50% 40%;
   }
 
-  .intro-image--close {
-    object-position: 50% 42%;
+  .invitation-panel {
+    width: 50%;
   }
 
-  .intro-invitation {
-    justify-content: flex-end;
-    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .invitation-content {
-    margin-bottom: 1.5rem;
+  .panel-floral {
+    max-width: 100px;
   }
 
   .invitation-names {
@@ -311,6 +447,11 @@
   .invitation-monogram {
     font-size: 1.5rem;
   }
+
+  .invitation-controls {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 }
 
 /* === Responsive: Tablet (768px - 1024px) === */
@@ -319,8 +460,8 @@
     object-position: 50% 42%;
   }
 
-  .intro-image--close {
-    object-position: 50% 44%;
+  .panel-floral {
+    max-width: 120px;
   }
 }
 
@@ -329,41 +470,52 @@
   .intro-image--wide {
     object-position: 50% 45%;
   }
-
-  .intro-image--close {
-    object-position: 50% 45%;
-  }
 }
 
 /* === Compact height (landscape phones) === */
 @media (max-height: 500px) {
-  .intro-invitation {
-    justify-content: center;
-    padding-top: 1rem;
-    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  .invitation-content {
+    margin-bottom: 1rem;
   }
 
   .invitation-names {
     font-size: clamp(1.4rem, 5vw, 2rem);
   }
 
-  .invitation-content {
-    margin-bottom: 1rem;
-  }
-
   .invitation-monogram {
     font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .invitation-tagline {
     margin-bottom: 0.5rem;
+  }
+
+  .invitation-controls {
+    gap: 0.5rem;
+  }
+
+  .invitation-cta {
+    padding: 0.75rem 2rem;
+    min-width: 160px;
+  }
+
+  .invitation-music-toggle {
+    padding: 0.5rem 1rem;
   }
 }
 
 /* === Reduced Motion === */
 @media (prefers-reduced-motion: reduce) {
   .intro-invitation,
+  .invitation-panel,
   .intro-image,
-  .intro-enter-cta,
+  .intro-preview,
+  .intro-scrim,
   .invitation-cta,
+  .invitation-music-toggle,
   .intro-skip,
+  .scroll-indicator,
   .petal {
     animation: none !important;
     transition: none !important;
@@ -377,5 +529,9 @@
 
   .petal {
     display: none;
+  }
+
+  .scroll-chevron {
+    animation: none;
   }
 }
