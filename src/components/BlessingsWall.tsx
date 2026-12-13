@@ -14,15 +14,15 @@ const INITIAL_BLESSINGS: BlessingItem[] = [
   {
     id: 'b1',
     author: 'Aaji & Ajoba',
-    relation: 'Grandparents (Demo)',
+    relation: 'Grandparents',
     message:
-      'May your home always be filled with warmth, laughter, and the timeless grace of togetherness. शुभम भवतु।',
+      'May your home always be filled with warmth, laughter, and the timeless grace of togetherness.',
     likes: 12,
   },
   {
     id: 'b2',
     author: 'Kaka & Kaku',
-    relation: 'Family (Demo)',
+    relation: 'Family',
     message:
       'Watching you both walk this winding road together is our greatest joy. Wishing you a lifetime of love.',
     likes: 9,
@@ -30,15 +30,15 @@ const INITIAL_BLESSINGS: BlessingItem[] = [
   {
     id: 'b3',
     author: 'Rohan & Meera',
-    relation: 'Close Friends (Demo)',
+    relation: 'Close Friends',
     message:
-      'From college coffee dates to the mandap at Menavali—cannot wait to dance at your Sangeet!',
+      'From college coffee dates to the mandap at The Hills Kasauli—cannot wait to dance at your Sangeet!',
     likes: 15,
   },
   {
     id: 'b4',
     author: 'Mavshi & Kaka',
-    relation: 'Family (Demo)',
+    relation: 'Family',
     message:
       'May every step you take together be blessed with peace, prosperity, and endless smiles.',
     likes: 7,
@@ -108,9 +108,9 @@ export function BlessingsWall() {
     setRelation('');
     setMessage('');
     setIsFormOpen(false);
-    setToast(
-      'Your blessings are now part of our forever. तुमच्या शुभाशीर्वादांसाठी मनःपूर्वक धन्यवाद.',
-    );
+      setToast(
+        'Your blessings are now part of our forever. धन्यवाद्।',
+      );
     window.setTimeout(() => setToast(''), 5000);
   };
 
@@ -122,15 +122,12 @@ export function BlessingsWall() {
       aria-label="The Tree of Blessings"
       className="blessings-section"
     >
-      <header className="blessings-header">
-        <p className="blessings-marathi" lang="mr">
-          आशीर्वादाचे वटवृक्ष
-        </p>
-        <h2 className="blessings-heading">The Tree of Blessings</h2>
-        <p className="blessings-subheading">
-          Rooted in love. Growing with your blessings.
-        </p>
-      </header>
+        <header className="blessings-header">
+          <h2 className="blessings-heading">The Tree of Blessings</h2>
+          <p className="blessings-subheading">
+            Rooted in love. Growing with your blessings.
+          </p>
+        </header>
 
       <div className="wishing-tree-stage">
         <img
@@ -165,7 +162,7 @@ export function BlessingsWall() {
             onClick={() => setIsFormOpen((o) => !o)}
             aria-expanded={isFormOpen}
           >
-            {isFormOpen ? 'Close' : 'Leave Your Blessings · तुमचे शुभाशीर्वाद'}
+            {isFormOpen ? 'Close' : 'Leave Your Blessings'}
           </button>
           {blessings.length > 4 && (
             <button
@@ -207,7 +204,7 @@ export function BlessingsWall() {
               rows={3}
               maxLength={MAX_CHARS}
               className="blessing-textarea"
-              placeholder="Write a personal blessing for Aarohi & Siddharth..."
+              placeholder="Write a personal blessing for Shivya & Pranav..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               required

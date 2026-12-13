@@ -186,10 +186,9 @@ export function BackgroundAudio({ src }: BackgroundAudioProps) {
               marginBottom: '0.5rem',
             }}
           >
-            A &amp; S
+            S &amp; P
           </p>
           <p
-            lang="mr"
             style={{
               fontFamily: 'var(--font-marathi)',
               fontSize: '1.5rem',
@@ -197,7 +196,7 @@ export function BackgroundAudio({ src }: BackgroundAudioProps) {
               marginBottom: '1.75rem',
             }}
           >
-            ऋणानुबंध
+            शुभ विवाह
           </p>
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
             <button

@@ -165,10 +165,9 @@ export function RoadToForever({ onModalOpenChange }: RoadToForeverProps) {
           <div className="road-heading-group">
             <p className="road-supporting">{supportingHeading}</p>
             <h2 className="road-heading">{heading}</h2>
-            <div className="road-intro-row">
-              <p className="road-intro">{introLine}</p>
-              <span className="road-demo-notice">Demo schedule</span>
-            </div>
+          <div className="road-intro-row">
+            <p className="road-intro">{introLine}</p>
+          </div>
           </div>
 
           <div className="road-controls" aria-label="Celebration navigation">
@@ -276,9 +275,11 @@ export function RoadToForever({ onModalOpenChange }: RoadToForeverProps) {
 
                   <div className="event-titles">
                     <h3 className="event-title-en">{ev.englishTitle}</h3>
+                    {ev.marathiTitle && (
                     <span className="event-title-mr" lang="mr">
                       {ev.marathiTitle}
                     </span>
+                  )}
                   </div>
 
                   <p className="event-description">{ev.description}</p>
@@ -323,7 +324,7 @@ export function RoadToForever({ onModalOpenChange }: RoadToForeverProps) {
         <div className="road-finale-frame">
           <img
             src="/assets/demo/9.webp"
-            alt="Aarohi and Siddharth together"
+            alt="Shivya Pasricha and Pranav Luthra together"
             loading="lazy"
             decoding="async"
             className="road-finale-img"
@@ -356,7 +357,7 @@ export function RoadToForever({ onModalOpenChange }: RoadToForeverProps) {
               {selectedEvent.englishTitle}
             </h3>
             <p className="event-modal-title-mr" lang="mr">
-              {selectedEvent.marathiTitle}
+              {selectedEvent.marathiTitle || ''}
             </p>
             <div className="event-modal-details">
               <p className="event-modal-row">

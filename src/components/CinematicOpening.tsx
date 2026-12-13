@@ -188,9 +188,7 @@ export function CinematicOpening({ onSkipIntro }: CinematicOpeningProps) {
               <span className="reveal-flourish-line" />
             </div>
             <p className="reveal-theme reveal-item">{identity.theme}</p>
-            <p className="reveal-marathi reveal-item" lang="mr">
-              {identity.marathiTitle}
-            </p>
+
           </div>
           <p className="reveal-continue reveal-item">{identity.continuePrompt}</p>
         </div>

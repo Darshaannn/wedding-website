@@ -117,7 +117,7 @@ export function EditorialFooter({
         {/* Right: Wedding Information */}
         <div className="footer-info">
           <div className="footer-info-row">
-            <span>Sunday, February 14th</span>
+            <span>28th February</span>
             <span className="footer-info-line" aria-hidden="true" />
             <span>2027</span>
           </div>

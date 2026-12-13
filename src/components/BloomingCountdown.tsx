@@ -141,13 +141,14 @@ export function BloomingCountdown() {
 
   const handleAddToCalendar = () => {
     const { bride, groom } = WEDDING_CONFIG.couple;
+    const ceremonyLabel = WEDDING_CONFIG.countdown.ceremonyLabel;
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       'BEGIN:VEVENT',
-      `SUMMARY:${bride} & ${groom} — Shubh Vivah (Demo Date)`,
-      'DTSTART:20270214T060000Z',
-      'DTEND:20270214T100000Z',
+      `SUMMARY:${bride} & ${groom} — ${ceremonyLabel}`,
+      'DTSTART:20270228T060000Z',
+      'DTEND:20270228T100000Z',
       `LOCATION:${venueDisplay}`,
       `DESCRIPTION:${demoNotice}`,
       'END:VEVENT',
@@ -380,16 +381,16 @@ export function BloomingCountdown() {
           )}
         </button>
 
-        {diyaLit && (
-          <div className="diya-blessing" role="status">
-            <p className="diya-blessing-en">
-              Your blessings make our beginning even more beautiful.
-            </p>
-            <p className="diya-blessing-mr" lang="mr">
-              शुभाशीर्वाद
-            </p>
-          </div>
-        )}
+          {diyaLit && (
+            <div className="diya-blessing" role="status">
+              <p className="diya-blessing-en">
+                Your blessings make our beginning even more beautiful.
+              </p>
+              <p className="diya-blessing-mr" lang="mr">
+                आपके स्नेह एवं आशीर्वाद के साथ
+              </p>
+            </div>
+          )}
       </div>
 
       {/* Discreet Add to Calendar */}

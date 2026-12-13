@@ -125,7 +125,7 @@ export function LagnapatrikaRsvp() {
     <section id="rsvp" aria-label="Be Our Guest — Lagnapatrika & RSVP" className="rsvp-section">
       <header className="rsvp-header">
         <p className="rsvp-marathi" lang="mr">
-          आग्रहाचे निमंत्रण
+          आमंत्रित करते हैं
         </p>
         <h2 className="rsvp-heading">Be Our Guest.</h2>
         <p className="rsvp-subheading">Your presence completes our celebration.</p>
@@ -154,24 +154,19 @@ export function LagnapatrikaRsvp() {
             <div className="lagnapatrika-card">
               <div className="lagnapatrika-inner-border">
                 <div className="lagnapatrika-top">
-                  <p className="lagnapatrika-monogram">{couple.monogram}</p>
-                  <p className="lagnapatrika-vivah" lang="mr">
-                    शुभविवाह
-                  </p>
-                  <p className="lagnapatrika-copy">
-                    Together with our families, we invite you to celebrate the beginning of our forever.
-                  </p>
-                  {guestName.trim() && (
-                    <p className="lagnapatrika-guest-preview">
-                      For {guestName.trim()}
-                    </p>
-                  )}
+                <p className="lagnapatrika-monogram">{couple.monogram}</p>
+                <p className="lagnapatrika-vivah">
+                  विवाह समारोह
+                </p>
+                <p className="lagnapatrika-copy">
+                  Together with our families, we invite you to celebrate the beginning of our forever.
+                </p>
                 </div>
 
                 {result ? (
                   <div className="keepsake-box">
-                    <div className="keepsake-seal" lang="mr">
-                      शुभम्
+    <div className="keepsake-seal">
+      शुभम्
                     </div>
                     {attending ? (
                       <>
@@ -229,16 +224,14 @@ export function LagnapatrikaRsvp() {
                               className={`rsvp-choice-btn ${side === 'bride' ? 'is-selected' : ''}`}
                               onClick={() => setSide('bride')}
                             >
-                              <span className="rsvp-choice-en">Bride&apos;s Side</span>
-                              <span className="rsvp-choice-mr" lang="mr">वधू पक्ष</span>
+                              <span className="rsvp-choice-en">Bride's Side</span>
                             </button>
                             <button
                               type="button"
                               className={`rsvp-choice-btn ${side === 'groom' ? 'is-selected' : ''}`}
                               onClick={() => setSide('groom')}
                             >
-                              <span className="rsvp-choice-en">Groom&apos;s Side</span>
-                              <span className="rsvp-choice-mr" lang="mr">वर पक्ष</span>
+                              <span className="rsvp-choice-en">Groom's Side</span>
                             </button>
                           </div>
                         </div>
@@ -251,8 +244,7 @@ export function LagnapatrikaRsvp() {
                               className={`rsvp-choice-btn ${attending ? 'is-selected' : ''}`}
                               onClick={() => setAttending(true)}
                             >
-                              <span className="rsvp-choice-en">Joyfully, I&apos;ll be there!</span>
-                              <span className="rsvp-choice-mr" lang="mr">आनंदाने उपस्थित राहीन</span>
+                              <span className="rsvp-choice-en">Joyfully, I'll be there!</span>
                             </button>
                             <button
                               type="button"
@@ -260,7 +252,6 @@ export function LagnapatrikaRsvp() {
                               onClick={() => setAttending(false)}
                             >
                               <span className="rsvp-choice-en">Celebrating in spirit.</span>
-                              <span className="rsvp-choice-mr" lang="mr">मनाने तुमच्यासोबत</span>
                             </button>
                           </div>
                         </div>
@@ -303,7 +294,6 @@ export function LagnapatrikaRsvp() {
                                 <CeremonyIllustration type={ev.illustration} accentColor={ev.accentColor} />
                                 <div>
                                   <div style={{ fontWeight: 500, fontSize: '0.9rem' }}>{ev.englishTitle}</div>
-                                  <div style={{ fontSize: '0.75rem', color: '#681E2D' }} lang="mr">{ev.marathiTitle}</div>
                                 </div>
                               </button>
                             );
@@ -353,7 +343,7 @@ export function LagnapatrikaRsvp() {
                     {stage === 3 && (
                       <div>
                         <h3 className="rsvp-stage-title">A little love for our new beginning.</h3>
-                        <p className="rsvp-marathi" lang="mr" style={{ fontSize: '1.05rem', color: '#681E2D' }}>
+                        <p className="rsvp-marathi" style={{ fontSize: '1.05rem', color: '#681E2D' }}>
                           शुभाशीर्वाद
                         </p>
                         <div className="rsvp-field">
@@ -366,7 +356,7 @@ export function LagnapatrikaRsvp() {
                             className="rsvp-textarea"
                             value={blessingMessage}
                             onChange={(e) => setBlessingMessage(e.target.value)}
-                            placeholder="Write your blessings for Aarohi & Siddharth..."
+                            placeholder="Write your blessings for Shivya & Pranav..."
                           />
                         </div>
 
@@ -403,7 +393,7 @@ export function LagnapatrikaRsvp() {
           <div className="venue-img-wrap">
             <img
               src={rsvp.venuePhotoSrc}
-              alt="Menavali Wada wedding venue"
+              alt="The Hills Kasauli wedding venue"
               loading="lazy"
               decoding="async"
               className="venue-img"

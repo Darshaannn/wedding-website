@@ -160,9 +160,6 @@ export function TwoFamilies() {
               className="family-info"
             >
               <h3 className="family-title-en">{brideFamily.titleEn}</h3>
-              <p className="family-title-mr" lang="mr">
-                {brideFamily.titleMr}
-              </p>
               <p className="family-parents">
                 {brideFamily.motherName} &amp; {brideFamily.fatherName}
               </p>
@@ -172,9 +169,7 @@ export function TwoFamilies() {
           {/* Center Seal: आशीर्वाद */}
           <div ref={sealRef} className="families-seal">
             <div className="seal-circle">
-              <span className="seal-marathi" lang="mr">
-                आशीर्वाद
-              </span>
+              <span className="seal-marathi">आशीर्वाद</span>
             </div>
             <p className="seal-caption">
               With the love and blessings of our families.
@@ -220,9 +215,6 @@ export function TwoFamilies() {
               className="family-info"
             >
               <h3 className="family-title-en">{groomFamily.titleEn}</h3>
-              <p className="family-title-mr" lang="mr">
-                {groomFamily.titleMr}
-              </p>
               <p className="family-parents">
                 {groomFamily.motherName} &amp; {groomFamily.fatherName}
               </p>
