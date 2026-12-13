@@ -1,3 +1,4 @@
+/* Intro Landing - Premium Miniature Wedding Intro */
 .intro-landing {
   position: fixed;
   inset: 0;
@@ -29,32 +30,44 @@
 }
 
 @keyframes intro-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
-/* Stacked hero frames — transforms/opacity are GPU-composited only. */
+/* Stacked hero frames - GPU composited transforms only */
 .intro-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 50%;
   opacity: 0;
   will-change: transform, opacity;
 }
 
 .intro-image--wide {
-  object-position: 50% 40%;
+  object-position: 50% 45%;
 }
 
 .intro-image--close {
-  object-position: 50% 42%;
+  object-position: 50% 45%;
 }
 
-/* Soft neutral scrim for text/CTA legibility (no heavy filters). */
+/* Preview for invitation screen - softly blurred wide scene */
+.intro-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  filter: blur(20px) brightness(0.4) saturate(0.7);
+  opacity: 1;
+  z-index: 1;
+  will-change: opacity;
+}
+
+/* Soft scrim for legibility */
 .intro-scrim {
   position: absolute;
   inset: 0;
@@ -62,14 +75,15 @@
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(16, 11, 10, 0.38) 0%,
-    rgba(16, 11, 10, 0.12) 32%,
-    rgba(16, 11, 10, 0.08) 58%,
-    rgba(16, 11, 10, 0.55) 100%
+    rgba(16, 11, 10, 0.5) 0%,
+    rgba(16, 11, 10, 0.2) 35%,
+    rgba(16, 11, 10, 0.15) 60%,
+    rgba(16, 11, 10, 0.6) 100%
   );
 }
 
-.intro-overlay {
+/* === SCREEN 01: Premium Invitation Cover === */
+.intro-invitation {
   position: absolute;
   inset: 0;
   display: flex;
@@ -78,198 +92,290 @@
   justify-content: center;
   text-align: center;
   padding: 2rem 1.5rem;
-  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
   z-index: 10;
 }
 
-.intro-titles {
-  max-width: min(92vw, 760px);
-  margin-bottom: clamp(1.75rem, 5vh, 2.75rem);
+.invitation-content {
+  max-width: min(92vw, 720px);
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+  animation: invitation-fade-in 0.8s ease-out 0.3s both;
 }
 
-.intro-monogram {
+@keyframes invitation-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.invitation-monogram {
   font-family: var(--font-editorial);
-  font-size: clamp(1.35rem, 4vw, 2.75rem);
-  letter-spacing: 0.4em;
-  text-indent: 0.4em;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  letter-spacing: 0.45em;
+  text-indent: 0.45em;
   color: var(--color-antique-gold);
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
   opacity: 0.95;
 }
 
-.intro-names {
+.invitation-names {
   font-family: var(--font-editorial);
   font-size: clamp(2rem, 6vw, 4.5rem);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.15;
   color: var(--color-text-ivory);
-  margin-bottom: 0.6rem;
-  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.5);
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.6);
   text-wrap: balance;
 }
 
-.intro-amp {
+.invitation-amp {
   font-style: italic;
   color: var(--color-antique-gold);
 }
 
-.intro-subtitle {
+.invitation-subtitle {
   font-family: var(--font-ui);
-  font-size: clamp(0.72rem, 1.8vw, 1rem);
-  letter-spacing: 0.28em;
+  font-size: clamp(0.75rem, 1.8vw, 1.1rem);
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--color-text-ivory);
-  margin-bottom: 0.45rem;
-  opacity: 0.92;
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
 }
 
-.intro-meta {
+.invitation-meta {
   font-family: var(--font-ui);
-  font-size: clamp(0.7rem, 1.7vw, 0.95rem);
-  letter-spacing: 0.16em;
+  font-size: clamp(0.75rem, 1.8vw, 1rem);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-text-ivory-muted);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
-.intro-cta {
+.invitation-cta {
   font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--color-text-ivory);
-  border: 1px solid rgba(195, 160, 100, 0.55);
-  padding: 0.9rem 2.5rem;
-  min-height: 44px;
-  background: rgba(16, 11, 10, 0.35);
-  backdrop-filter: blur(4px);
-  transition:
-    border-color 0.3s ease,
-    color 0.3s ease,
-    background-color 0.3s ease;
+  border: 1px solid rgba(195, 160, 100, 0.6);
+  padding: 1rem 3rem;
+  min-height: 48px;
+  background: rgba(16, 11, 10, 0.5);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  animation: invitation-fade-in 0.8s ease-out 0.5s both;
 }
 
-.intro-cta:hover {
+.invitation-cta:hover {
   border-color: var(--color-antique-gold);
   color: var(--color-antique-gold);
-  background: rgba(16, 11, 10, 0.55);
+  background: rgba(16, 11, 10, 0.7);
+  transform: translateY(-2px);
 }
 
-.intro-cta:focus-visible {
+.invitation-cta:focus-visible {
   outline: 2px solid var(--color-antique-gold);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
-/* Enter CTA: hidden + inert until zoom settles (is-ready class). */
-.intro-enter-cta {
+/* === Skip Intro - Always accessible === */
+.intro-skip {
   position: absolute;
-  bottom: calc(clamp(1.75rem, 5dvh, 3.5rem) + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%);
+  top: calc(1.5rem + env(safe-area-inset-top, 0px));
+  right: calc(1.5rem + env(safe-area-inset-right, 0px));
   font-family: var(--font-ui);
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: var(--color-text-ivory-muted);
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+  opacity: 0.7;
+  z-index: 15;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.intro-skip:hover {
+  opacity: 1;
+  color: var(--color-text-ivory);
+}
+
+.intro-skip:focus-visible {
+  outline: 1px solid var(--color-antique-gold);
+  outline-offset: 2px;
+}
+
+/* === Enter Celebration CTA === */
+.intro-enter-cta {
+  position: absolute;
+  bottom: calc(clamp(2rem, 6dvh, 4rem) + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   white-space: nowrap;
   color: var(--color-text-ivory);
   border: 1px solid rgba(195, 160, 100, 0.65);
-  padding: 0.9rem 2.8rem;
-  min-height: 44px;
-  background: rgba(16, 11, 10, 0.62);
-  backdrop-filter: blur(8px);
+  padding: 1rem 3rem;
+  min-height: 48px;
+  background: rgba(16, 11, 10, 0.6);
+  backdrop-filter: blur(10px);
   z-index: 20;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    border-color 0.3s ease,
-    color 0.3s ease,
-    background-color 0.3s ease,
-    opacity 0.45s ease,
-    visibility 0s linear 0.45s;
+  transition: all 0.4s ease;
 }
 
 .intro-enter-cta.is-ready {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition:
-    border-color 0.3s ease,
-    color 0.3s ease,
-    background-color 0.3s ease,
-    opacity 0.45s ease,
-    visibility 0s;
 }
 
 .intro-enter-cta:hover {
   border-color: var(--color-antique-gold);
   color: var(--color-antique-gold);
-  background: rgba(16, 11, 10, 0.85);
+  background: rgba(16, 11, 10, 0.8);
+  transform: translateX(-50%) translateY(-2px);
 }
 
 .intro-enter-cta:focus-visible {
   outline: 2px solid var(--color-antique-gold);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
-/* ---- Mobile: keep the couple (center of frame) as the focal point ---- */
+/* === Atmospheric Petals === */
+.intro-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(ellipse at 30% 30%, rgba(255, 250, 245, 0.9), rgba(255, 220, 230, 0.7) 50%, rgba(255, 200, 215, 0.4));
+  border-radius: 50% 0 50% 0;
+  animation: petal-fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(110vh) translateX(30px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* === Responsive: Mobile (≤767px) === */
 @media (max-width: 767px) {
   .intro-image--wide {
-    object-position: 50% 38%;
-  }
-
-  .intro-image--close {
     object-position: 50% 40%;
   }
 
-  .intro-overlay {
-    justify-content: flex-end;
-    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  .intro-image--close {
+    object-position: 50% 42%;
   }
 
-  .intro-titles {
+  .intro-invitation {
+    justify-content: flex-end;
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .invitation-content {
     margin-bottom: 1.5rem;
   }
 
-  .intro-names {
-    font-size: clamp(1.85rem, 9vw, 2.6rem);
+  .invitation-names {
+    font-size: clamp(1.75rem, 9vw, 2.5rem);
+  }
+
+  .invitation-monogram {
+    font-size: 1.5rem;
   }
 }
 
-/* ---- Compact height (short landscape phones): shrink type, pin CTA ---- */
+/* === Responsive: Tablet (768px - 1024px) === */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .intro-image--wide {
+    object-position: 50% 42%;
+  }
+
+  .intro-image--close {
+    object-position: 50% 44%;
+  }
+}
+
+/* === Responsive: Desktop (≥1025px) === */
+@media (min-width: 1025px) {
+  .intro-image--wide {
+    object-position: 50% 45%;
+  }
+
+  .intro-image--close {
+    object-position: 50% 45%;
+  }
+}
+
+/* === Compact height (landscape phones) === */
 @media (max-height: 500px) {
-  .intro-overlay {
+  .intro-invitation {
     justify-content: center;
     padding-top: 1rem;
     padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   }
 
-  .intro-names {
+  .invitation-names {
     font-size: clamp(1.4rem, 5vw, 2rem);
   }
 
-  .intro-titles {
+  .invitation-content {
     margin-bottom: 1rem;
   }
 
-  .intro-monogram {
-    font-size: 1.1rem;
-    margin-bottom: 0.35rem;
+  .invitation-monogram {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
   }
 }
 
+/* === Reduced Motion === */
 @media (prefers-reduced-motion: reduce) {
-  .intro-overlay,
+  .intro-invitation,
   .intro-image,
   .intro-enter-cta,
-  .intro-cta {
-    transition: none !important;
+  .invitation-cta,
+  .intro-skip,
+  .petal {
     animation: none !important;
+    transition: none !important;
   }
 
   .intro-loading-spinner {
     animation: none;
     border-top-color: rgba(195, 160, 100, 0.3);
     border-color: var(--color-antique-gold);
+  }
+
+  .petal {
+    display: none;
   }
 }

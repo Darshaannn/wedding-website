@@ -8,9 +8,9 @@ interface IntroLandingProps {
 }
 
 /**
- * Intro assets (optimized WebPs derived from the approved scene renders).
- * 1920w desktop + 900w mobile variants; PNG originals remain in
- * /assets/images for the legacy CinematicOpening path.
+ * Intro assets (approved toy-scene WebPs).
+ * Desktop: 1672x941, Mobile: 900x507
+ * Must show miniature bride/groom/guests in Kasauli garden mandap.
  */
 const INTRO_WIDE = '/assets/intro/hero-wide.webp';
 const INTRO_WIDE_SM = '/assets/intro/hero-wide-sm.webp';
@@ -30,22 +30,26 @@ function preloadImage(src: string): Promise<void> {
   });
 }
 
-type IntroStage = 'closed' | 'wide' | 'ready';
+type IntroStage = 'invitation' | 'wide' | 'zoom' | 'ready';
 
 export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
+  const invitationRef = useRef<HTMLDivElement>(null);
   const titlesRef = useRef<HTMLDivElement>(null);
   const openBtnRef = useRef<HTMLButtonElement>(null);
   const enterBtnRef = useRef<HTMLButtonElement>(null);
+  const skipBtnRef = useRef<HTMLButtonElement>(null);
   const wideRef = useRef<HTMLImageElement>(null);
   const closeRef = useRef<HTMLImageElement>(null);
+  const petalsRef = useRef<HTMLDivElement>(null);
 
   const [imagesReady, setImagesReady] = useState(false);
-  const [stage, setStage] = useState<IntroStage>('closed');
+  const [stage, setStage] = useState<IntroStage>('invitation');
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [opening, setOpening] = useState(false);
   const enteringRef = useRef(false);
   const mountedRef = useRef(true);
+  const previewRef = useRef<HTMLImageElement>(null);
 
   // ---- Mounted tracking (guards async tweens after Escape/unmount) ----
   useEffect(() => {
@@ -85,7 +89,7 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
     };
   }, []);
 
-  // ---- Move focus into the intro once it renders ----
+  // ---- Move focus into the invitation once it renders ----
   useEffect(() => {
     if (imagesReady) openBtnRef.current?.focus();
   }, [imagesReady]);
@@ -135,19 +139,30 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onIntroComplete]);
 
+  // ---- Skip Intro button handler ----
+  const handleSkip = () => {
+    if (enteringRef.current) return;
+    enteringRef.current = true;
+    gsap.killTweensOf([wideRef.current, closeRef.current, invitationRef.current, titlesRef.current, enterBtnRef.current, petalsRef.current]);
+    gsap.set(rootRef.current, { opacity: 0 });
+    onIntroComplete();
+  };
+
   const handleOpen = () => {
-    if (stage !== 'closed') return;
+    if (stage !== 'invitation' || opening) return;
+    setOpening(true);
 
     if (reducedMotion) {
-      gsap.set(overlayRef.current, { display: 'none' });
+      gsap.set(invitationRef.current, { display: 'none' });
       gsap.set(wideRef.current, { opacity: 0 });
       gsap.set(closeRef.current, { opacity: 1, scale: 1 });
+      gsap.set(previewRef.current, { opacity: 0 });
       setStage('ready');
       return;
     }
 
-    // Timeline 1: panel exit (~0.5s) + wide establishing reveal (~1.9s).
-    // Plain timeline (no gsap.context) so cleanup never reverts styles.
+    // Timeline 1: invitation exit (~0.65s) + wide establishing reveal (~0.7s)
+    // Hold wide for ~0.6s before starting push-in
     const tl = gsap.timeline({
       defaults: { ease: 'power3.out' },
       onComplete: () => {
@@ -155,20 +170,29 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
       },
     });
 
-    tl.to(overlayRef.current, { opacity: 0, duration: 0.5, ease: 'power2.in' }, 0);
-    tl.to(titlesRef.current, { y: -24, duration: 0.5, ease: 'power2.in' }, 0);
-    tl.set(overlayRef.current, { display: 'none' }, 0.5);
+    // Invitation panel fade out
+    tl.to(invitationRef.current, { opacity: 0, duration: 0.65, ease: 'power2.in' }, 0);
+    tl.to(titlesRef.current, { y: -30, opacity: 0, duration: 0.5, ease: 'power2.in' }, 0);
+    tl.set(invitationRef.current, { display: 'none' }, 0.65);
 
-    // Wide shot: fade in while gently pushing 1.00 -> 1.06
+    // Wide shot: fade in preview, then reveal full wide image
+    tl.to(previewRef.current, { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0.2);
     tl.fromTo(
       wideRef.current,
-      { opacity: 0, scale: 1 },
-      { opacity: 1, scale: 1.06, duration: 1.9, ease: 'power2.out' },
-      0.15,
+      { opacity: 0, scale: 1.02 },
+      { opacity: 1, scale: 1, duration: 0.7, ease: 'power2.out' },
+      0.3,
+    );
+
+    // Subtle ambient scale drift on wide (1.0 -> 1.03) during hold
+    tl.to(
+      wideRef.current,
+      { scale: 1.03, duration: 0.8, ease: 'none' },
+      1.0,
     );
   };
 
-  // Timeline 2: wide -> close crossfade + settle (2.5s), then reveal CTA stage.
+  // Timeline 2: wide -> close cinematic push-in (2.0s)
   useEffect(() => {
     if (stage !== 'wide' || reducedMotion) return;
 
@@ -179,25 +203,38 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
       },
     });
 
-    tl.to(wideRef.current, { opacity: 0, duration: 2.5 }, 0);
+    // Crossfade with aligned couple: wide fades out while scaling slightly further
+    // Close fades in from 1.05 -> 1.0, positioned so couple aligns
+    tl.to(wideRef.current, { opacity: 0, scale: 1.08, duration: 2.0 }, 0);
     tl.fromTo(
       closeRef.current,
-      { opacity: 0, scale: 1.08 },
-      { opacity: 1, scale: 1, duration: 2.5 },
+      { opacity: 0, scale: 1.05 },
+      { opacity: 1, scale: 1, duration: 2.0 },
       0,
     );
+
+    // Subtle petal animation during transition
+    if (petalsRef.current) {
+      tl.fromTo(
+        petalsRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.8, ease: 'power2.out' },
+        0.3,
+      );
+    }
 
     return () => {
       tl.kill();
     };
   }, [stage, reducedMotion]);
 
-  // Reveal "Enter Celebration" once the zoom has settled, then focus it.
+  // Reveal "Enter Celebration" once the close composition settles
   useEffect(() => {
     if (stage !== 'ready') return;
 
     if (reducedMotion) {
       enterBtnRef.current?.focus();
+      skipBtnRef.current?.focus();
       return;
     }
 
@@ -215,6 +252,13 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
           }
         },
       },
+    );
+
+    // Skip button appears slightly after
+    gsap.fromTo(
+      skipBtnRef.current,
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', delay: 0.2 },
     );
 
     return () => {
@@ -244,6 +288,7 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
       duration: 0.55,
       ease: 'power3.inOut',
     });
+    gsap.to(petalsRef.current, { opacity: 0, duration: 0.3, ease: 'power2.in' });
   };
 
   const { couple, countdown } = WEDDING_CONFIG;
@@ -269,6 +314,19 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
       aria-modal="true"
       aria-label="Wedding invitation intro"
     >
+      {/* Preview image for invitation screen - blurred wide scene */}
+      <img
+        ref={previewRef}
+        className="intro-preview"
+        src={wideSrc}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        decoding="async"
+        fetchPriority="high"
+      />
+
+      {/* Wide establishing shot - full miniature wedding scene */}
       <img
         ref={wideRef}
         className="intro-image intro-image--wide"
@@ -280,6 +338,7 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
         fetchPriority="high"
       />
 
+      {/* Close hero - intimate couple composition */}
       <img
         ref={closeRef}
         className="intro-image intro-image--close"
@@ -291,23 +350,31 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
         fetchPriority="high"
       />
 
-      <div className="intro-scrim" aria-hidden="true" />
+      {/* Subtle atmospheric petals */}
+      <div ref={petalsRef} className="intro-petals" aria-hidden="true">
+        <div className="petal" style={{ left: '15%', animationDelay: '0s', animationDuration: '8s' }} />
+        <div className="petal" style={{ left: '35%', animationDelay: '1.2s', animationDuration: '9s' }} />
+        <div className="petal" style={{ left: '55%', animationDelay: '2.4s', animationDuration: '7s' }} />
+        <div className="petal" style={{ left: '75%', animationDelay: '3.6s', animationDuration: '8.5s' }} />
+        <div className="petal" style={{ left: '85%', animationDelay: '4.8s', animationDuration: '9.5s' }} />
+      </div>
 
-      <div ref={overlayRef} className="intro-overlay">
-        <div ref={titlesRef} className="intro-titles">
-          <p className="intro-monogram">{couple.monogram}</p>
-          <h1 className="intro-names">
-            {couple.bride} <span className="intro-amp">&amp;</span> {couple.groom}
+      {/* Premium invitation cover (Screen 01) */}
+      <div ref={invitationRef} className="intro-invitation">
+        <div ref={titlesRef} className="invitation-content">
+          <p className="invitation-monogram">{couple.monogram}</p>
+          <h1 className="invitation-names">
+            {couple.bride} <span className="invitation-amp">&amp;</span> {couple.groom}
           </h1>
-          <p className="intro-subtitle">{WEDDING_CONFIG.identity.theme}</p>
-          <p className="intro-meta">
+          <p className="invitation-subtitle">{WEDDING_CONFIG.identity.theme}</p>
+          <p className="invitation-meta">
             {countdown.dateLabel} · {countdown.venueDisplay}
           </p>
         </div>
         <button
           ref={openBtnRef}
           type="button"
-          className="intro-cta"
+          className="invitation-cta"
           onClick={handleOpen}
           aria-label={`Open invitation for ${couple.bride} and ${couple.groom}`}
         >
@@ -315,6 +382,18 @@ export function IntroLanding({ onIntroComplete }: IntroLandingProps) {
         </button>
       </div>
 
+      {/* Skip Intro - always accessible */}
+      <button
+        ref={skipBtnRef}
+        type="button"
+        className="intro-skip"
+        onClick={handleSkip}
+        aria-label="Skip introduction and enter website"
+      >
+        Skip Intro
+      </button>
+
+      {/* Enter Celebration CTA - appears after close settles */}
       <button
         ref={enterBtnRef}
         type="button"
