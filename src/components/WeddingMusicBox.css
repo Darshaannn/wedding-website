@@ -1,5 +1,6 @@
 .wmb-container {
-  width: min(88%, 660px);
+  position: relative;
+  width: min(88%, 640px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -8,64 +9,202 @@
   visibility: visible;
 }
 
-/* Arched Decorative Lid */
 .wmb-lid {
-  width: 68%;
-  height: 20px;
-  background: linear-gradient(180deg, #fbf7ee 0%, #ede2cc 100%);
-  border: 1.5px solid #b59b70;
+  position: relative;
+  width: 72%;
+  height: 16px;
+  background: linear-gradient(180deg, #faf3e4 0%, #e7d8bc 60%, #d4be98 100%);
+  border: 1px solid #c3a064;
   border-bottom: none;
-  border-radius: 14px 14px 0 0;
-  box-shadow: inset 0 2px 6px rgba(181, 155, 112, 0.25);
+  border-radius: 5px 5px 0 0;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    0 -2px 10px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Ivory & Antique-Gold Keepsake Frame */
-.wmb-frame {
+.wmb-lid-filigree {
+  width: 44%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c3a064 30%, #e0c591 50%, #c3a064 70%, transparent);
+  opacity: 0.75;
+}
+
+.wmb-body {
+  position: relative;
   width: 100%;
-  padding: 12px;
-  background: #f7f2e8;
-  border: 1.5px solid #b59b70;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wmb-frame {
+  position: relative;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(145deg, #fbf5e8 0%, #efe3cc 52%, #dfd0b3 100%);
+  border: 1.5px solid #c3a064;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(139, 109, 56, 0.25),
+    0 24px 52px rgba(0, 0, 0, 0.48),
+    0 6px 16px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+.wmb-gold-inlay {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(195, 160, 100, 0.6);
+  pointer-events: none;
 }
 
 .wmb-stage {
+  position: relative;
   width: 100%;
-  border: 1px solid rgba(181, 155, 112, 0.55);
-  background-color: #142d25;
+  aspect-ratio: 16 / 9;
+  background: #10241c;
+  border: 1px solid rgba(140, 109, 56, 0.45);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
 
 .wmb-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  object-fit: contain;
   opacity: 1;
-  visibility: visible;
 }
 
-/* Ornamental Ivory Base with Engraved Monogram */
-.wmb-base {
-  width: 92%;
+/* Decorative antique-gold winding key */
+.wmb-key-assembly {
+  position: absolute;
+  right: -24px;
+  top: 52%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wmb-key-shaft {
+  width: 10px;
+  height: 6px;
+  background: linear-gradient(180deg, #e5cd9f 0%, #c3a064 55%, #8c6d38 100%);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.wmb-key-bow {
+  width: 24px;
   height: 32px;
-  background: linear-gradient(180deg, #ede2cc 0%, #d8c4a0 100%);
+  margin-left: -3px;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.4));
+  transform-origin: left center;
+  animation: wmbKeyTurn 10s ease-in-out infinite;
+}
+
+@keyframes wmbKeyTurn {
+  0%, 100% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(28deg);
+  }
+}
+
+/* Dimensional lower base & engraved monogram plate */
+.wmb-base {
+  position: relative;
+  width: 93%;
+  height: 40px;
+  background: linear-gradient(180deg, #f3e8d2 0%, #e0cea9 45%, #cbb387 100%);
   border: 1.5px solid #b59b70;
   border-top: none;
+  border-radius: 0 0 4px 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.6),
+    inset 0 -3px 6px rgba(107, 81, 38, 0.28),
+    0 18px 34px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+.wmb-base-bevel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(180deg, rgba(110, 84, 38, 0.25), transparent);
+}
+
+.wmb-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 18px;
+  background: linear-gradient(180deg, #f8efe0 0%, #e6d3ad 100%);
+  border: 1px solid #b39256;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.wmb-plate-rivet {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a38045;
+  opacity: 0.8;
 }
 
 .wmb-monogram {
-  font-family: var(--font-editorial);
-  font-size: 0.78rem;
+  font-family: var(--font-editorial-display, 'Cormorant Garamond', serif);
+  font-size: 0.72rem;
   letter-spacing: 0.28em;
-  color: #183b2d;
+  color: #2f2a22;
+  font-weight: 500;
 }
 
-@media (max-width: 900px) {
+.wmb-shadow {
+  width: 86%;
+  height: 14px;
+  margin-top: -4px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 72%);
+  filter: blur(4px);
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
   .wmb-container {
-    width: min(94%, 520px);
+    width: min(92%, 520px);
+  }
+  .wmb-frame {
+    padding: 11px;
+  }
+  .wmb-key-assembly {
+    right: -18px;
+  }
+  .wmb-key-bow {
+    width: 18px;
+    height: 24px;
+  }
+  .wmb-base {
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wmb-key-bow {
+    animation: none;
   }
 }

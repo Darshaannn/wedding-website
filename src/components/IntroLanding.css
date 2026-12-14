@@ -275,3 +275,85 @@
     animation: none;
   }
 }
+
+/* --- Final Creative Polish: Spotlight, Botanical Engravings & Editorial Typography --- */
+.intro-botanical {
+  position: absolute;
+  width: clamp(130px, 16vw, 220px);
+  height: clamp(130px, 16vw, 220px);
+  color: rgba(195, 160, 100, 0.14);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.intro-botanical--tr {
+  top: 18px;
+  right: 24px;
+}
+
+.intro-botanical--bl {
+  bottom: 18px;
+  left: 24px;
+}
+
+.musicbox-stage-wrap {
+  position: relative;
+}
+
+.musicbox-spotlight {
+  position: absolute;
+  inset: -14% -10%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(247, 239, 223, 0.1) 0%,
+    rgba(195, 160, 100, 0.05) 38%,
+    rgba(20, 45, 37, 0) 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.musicbox-ed-invite {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-editorial-display, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  color: rgba(247, 239, 223, 0.84);
+  letter-spacing: 0.02em;
+}
+
+.musicbox-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(247, 239, 223, 0.82);
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-top: 2.1rem;
+}
+
+.musicbox-scroll-chevron {
+  display: inline-block;
+  color: #c3a064;
+  font-size: 1rem;
+  line-height: 1;
+  animation: musicboxChevronFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes musicboxChevronFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .musicbox-scroll-chevron {
+    animation: none;
+  }
+}
