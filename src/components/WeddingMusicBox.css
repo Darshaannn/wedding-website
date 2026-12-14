@@ -1,0 +1,71 @@
+.wmb-container {
+  width: min(88%, 660px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Arched Decorative Lid */
+.wmb-lid {
+  width: 68%;
+  height: 20px;
+  background: linear-gradient(180deg, #fbf7ee 0%, #ede2cc 100%);
+  border: 1.5px solid #b59b70;
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  box-shadow: inset 0 2px 6px rgba(181, 155, 112, 0.25);
+}
+
+/* Ivory & Antique-Gold Keepsake Frame */
+.wmb-frame {
+  width: 100%;
+  padding: 12px;
+  background: #f7f2e8;
+  border: 1.5px solid #b59b70;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+.wmb-stage {
+  width: 100%;
+  border: 1px solid rgba(181, 155, 112, 0.55);
+  background-color: #142d25;
+  overflow: hidden;
+}
+
+.wmb-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ornamental Ivory Base with Engraved Monogram */
+.wmb-base {
+  width: 92%;
+  height: 32px;
+  background: linear-gradient(180deg, #ede2cc 0%, #d8c4a0 100%);
+  border: 1.5px solid #b59b70;
+  border-top: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+}
+
+.wmb-monogram {
+  font-family: var(--font-editorial);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: #183b2d;
+}
+
+@media (max-width: 900px) {
+  .wmb-container {
+    width: min(94%, 520px);
+  }
+}

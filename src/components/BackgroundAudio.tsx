@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 
 interface BackgroundAudioProps {
   src: string;
-  /** Controlled by parent (intro music toggle) */
+  /** Controlled by parent (invitation music toggle) */
   enabled?: boolean;
   /** Callback when playback actually starts/stops */
   onPlaybackChange?: (playing: boolean) => void;
 }
 
-const AUDIO_PREF_KEY = 'wedding_sound_muted';
 const TARGET_VOLUME = 0.35;
 const FADE_DURATION_MS = 2000;
 
@@ -19,7 +18,7 @@ export function BackgroundAudio({ src, enabled = false, onPlaybackChange }: Back
   const mountedRef = useRef(true);
   const [showControl, setShowControl] = useState(false);
 
-  const fadeTo = (audio: HTMLAudioElement, target: number, durationMs: number) => {
+  const fadeTo = useCallback((audio: HTMLAudioElement, target: number, durationMs: number) => {
     cancelAnimationFrame(fadeRafRef.current);
     const startVol = audio.volume;
     const startTime = performance.now();
@@ -33,9 +32,9 @@ export function BackgroundAudio({ src, enabled = false, onPlaybackChange }: Back
       }
     };
     fadeRafRef.current = requestAnimationFrame(step);
-  };
+  }, []);
 
-  // Initialize audio element and attempt playback based on `enabled` prop
+  // Single persistent audio instance
   useEffect(() => {
     if (!src) return;
 
@@ -45,22 +44,23 @@ export function BackgroundAudio({ src, enabled = false, onPlaybackChange }: Back
     audio.preload = 'auto';
     audioRef.current = audio;
 
+    mountedRef.current = true;
+
     // Restore user preference from localStorage
     const isMutedPref = (() => {
       try {
-        return localStorage.getItem(AUDIO_PREF_KEY) === 'true';
+        return localStorage.getItem('wedding_sound_muted') === 'true';
       } catch {
         return false;
       }
     })();
 
-    // Respect user preference: if they previously muted, don't autoplay
-    // unless `enabled` is explicitly true (user clicked music toggle on intro)
-    const shouldPlay = enabled && !isMutedPref;
+    // Attempt playback only when enabled AND user hasn't explicitly muted
+    const shouldAttemptPlay = enabled && !isMutedPref;
 
     const tryStart = async () => {
       if (!mountedRef.current) return;
-      if (isPlayingRef.current || audio.paused === false) return;
+      if (isPlayingRef.current || !audio.paused) return;
       try {
         audio.volume = 0;
         await audio.play();
@@ -75,7 +75,7 @@ export function BackgroundAudio({ src, enabled = false, onPlaybackChange }: Back
       }
     };
 
-    if (shouldPlay) {
+    if (shouldAttemptPlay) {
       void tryStart();
     }
 
@@ -98,6 +98,7 @@ export function BackgroundAudio({ src, enabled = false, onPlaybackChange }: Back
         audio.pause();
         isPlayingRef.current = false;
         onPlaybackChange?.(false);
+        setShowControl(false);
       }
     };
     document.addEventListener('visibilitychange', handleVisibility);
@@ -130,7 +131,7 @@ export function BackgroundAudio({ src, enabled = false, onPlaybackChange }: Back
           onPlaybackChange?.(true);
           setShowControl(true);
           fadeTo(audio, TARGET_VOLUME, 800);
-          try { localStorage.setItem(AUDIO_PREF_KEY, 'false'); } catch {}
+          try { localStorage.setItem('wedding_sound_muted', 'false'); } catch {}
         } catch {
           isPlayingRef.current = false;
           onPlaybackChange?.(false);
@@ -142,12 +143,12 @@ export function BackgroundAudio({ src, enabled = false, onPlaybackChange }: Back
       isPlayingRef.current = false;
       onPlaybackChange?.(false);
       setShowControl(false);
-      try { localStorage.setItem(AUDIO_PREF_KEY, 'true'); } catch {}
+      try { localStorage.setItem('wedding_sound_muted', 'true'); } catch {}
     }
   }, [enabled, onPlaybackChange]);
 
-  // Floating music control (appears when music is playing or user interacts)
-  const handleControlClick = () => {
+  // Floating music control
+  const handleControlClick = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -156,7 +157,7 @@ export function BackgroundAudio({ src, enabled = false, onPlaybackChange }: Back
       isPlayingRef.current = false;
       onPlaybackChange?.(false);
       setShowControl(false);
-      try { localStorage.setItem(AUDIO_PREF_KEY, 'true'); } catch {}
+      try { localStorage.setItem('wedding_sound_muted', 'true'); } catch {}
     } else {
       (async () => {
         try {
@@ -166,14 +167,14 @@ export function BackgroundAudio({ src, enabled = false, onPlaybackChange }: Back
           onPlaybackChange?.(true);
           setShowControl(true);
           fadeTo(audio, TARGET_VOLUME, 800);
-          try { localStorage.setItem(AUDIO_PREF_KEY, 'false'); } catch {}
+          try { localStorage.setItem('wedding_sound_muted', 'false'); } catch {}
         } catch {
           isPlayingRef.current = false;
           onPlaybackChange?.(false);
         }
       })();
     }
-  };
+  }, [onPlaybackChange]);
 
   if (!src) return null;
 

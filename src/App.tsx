@@ -18,16 +18,17 @@ gsap.registerPlugin(ScrollTrigger);
 export function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [introOpened, setIntroOpened] = useState(false);
   const [musicEnabled, setMusicEnabled] = useState(() => {
     try {
       const stored = localStorage.getItem('wedding_sound_muted');
-      return stored !== 'true';
+      return stored === 'false';
     } catch {
       return false;
     }
   });
 
-  // Initialize Lenis immediately on mount
+  // Initialize Lenis immediately in normal document flow
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
@@ -50,6 +51,10 @@ export function App() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
@@ -58,7 +63,8 @@ export function App() {
   }, []);
 
   const handleIntroComplete = useCallback(() => {
-    // No longer needed - hero is always rendered as first section
+    setIntroOpened(true);
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   }, []);
 
   const handleMusicToggle = useCallback((enabled: boolean) => {
@@ -100,16 +106,17 @@ export function App() {
   return (
     <main>
       <ScrollProgressBar />
-      <div
-        style={{
-          position: 'fixed',
-          top: '1.25rem',
-          left: '1.25rem',
-          zIndex: 45,
-          display: 'flex',
-          gap: '0.5rem',
-        }}
-      >
+      {introOpened && (
+        <div
+          style={{
+            position: 'fixed',
+            top: '1.25rem',
+            left: '1.25rem',
+            zIndex: 45,
+            display: 'flex',
+            gap: '0.5rem',
+          }}
+        >
         <button
           type="button"
           onClick={() => setMenuOpen((o) => !o)}
@@ -145,7 +152,8 @@ export function App() {
         >
           RSVP
         </button>
-      </div>
+        </div>
+      )}
       {menuOpen && (
         <nav
           aria-label="Section navigation"
@@ -192,13 +200,11 @@ export function App() {
       )}
 
       {/* Hero section - intro stays visible as first section after reveal */}
-      <section id="intro-hero" style={{ minHeight: '100dvh' }}>
-        <IntroLanding
-          onIntroComplete={handleIntroComplete}
-          onMusicToggle={handleMusicToggle}
-          musicEnabled={musicEnabled}
-        />
-      </section>
+      <IntroLanding
+        onIntroComplete={handleIntroComplete}
+        onMusicToggle={handleMusicToggle}
+        musicEnabled={musicEnabled}
+      />
 
       {/* Original website sections - rendered immediately, appear below hero */}
       <WhereItAllStarted />
@@ -208,7 +214,7 @@ export function App() {
       <BlessingsWall />
       <EditorialFooter onNavigate={scrollToSection} onBackToTop={handleBackToTop} />
 
-      <BackgroundAudio src={WEDDING_CONFIG.media.backgroundAudioSrc} />
+      <BackgroundAudio src={WEDDING_CONFIG.media.backgroundAudioSrc} enabled={musicEnabled} />
     </main>
   );
 }
