@@ -5,10 +5,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WEDDING_CONFIG } from './config/wedding';
 import { IntroLanding } from './components/IntroLanding';
 import { WhereItAllStarted } from './components/WhereItAllStarted';
+import { BookOfForever } from './components/BookOfForever';
 import { RoadToForever } from './components/RoadToForever';
 import { BloomingCountdown } from './components/BloomingCountdown';
 import { BlessingsWall } from './components/BlessingsWall';
 import { LagnapatrikaRsvp } from './components/LagnapatrikaRsvp';
+import { WeddingEdition } from './components/WeddingEdition';
 import { EditorialFooter } from './components/EditorialFooter';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { BackgroundAudio } from './components/BackgroundAudio';
@@ -172,10 +174,12 @@ export function App() {
         >
           {[
             ['where-it-all-started', 'Where It All Started'],
+            ['book-of-forever', 'The Book of Forever'],
             ['road-to-forever', 'The Road to Forever'],
             ['wedding-countdown', 'Countdown'],
-            ['blessings-wall', 'Blessings Wall'],
             ['rsvp', 'RSVP & Venue'],
+            ['wedding-edition', 'The Wedding Edition'],
+            ['blessings-wall', 'Blessings Wall'],
           ].map(([id, label]) => (
             <button
               key={id}
@@ -208,9 +212,11 @@ export function App() {
 
       {/* Original website sections - rendered immediately, appear below hero */}
       <WhereItAllStarted />
+      <BookOfForever />
       <RoadToForever onModalOpenChange={handleModalOpenChange} />
       <BloomingCountdown />
       <LagnapatrikaRsvp />
+      <WeddingEdition />
       <BlessingsWall />
       <EditorialFooter onNavigate={scrollToSection} onBackToTop={handleBackToTop} />
 
