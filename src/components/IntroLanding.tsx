@@ -178,15 +178,19 @@ export function IntroLanding({
         </div>
       ) : (
         <div className="musicbox-opened-layout">
-          {/* Subtle tonal botanical corner engravings */}
-          <svg className="intro-botanical intro-botanical--tr" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-            <path d="M170 10C125 25 90 60 75 105M145 18C125 45 110 68 106 96M162 45C138 56 118 72 104 92M110 20C96 42 88 64 88 86" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-            <circle cx="75" cy="105" r="2.5" fill="currentColor" />
-          </svg>
-          <svg className="intro-botanical intro-botanical--bl" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-            <path d="M10 170C55 155 90 120 105 75M35 162C55 135 70 112 74 84M18 135C42 124 62 108 76 88M70 160C84 138 92 116 92 94" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-            <circle cx="105" cy="75" r="2.5" fill="currentColor" />
-          </svg>
+          {/* Subtle tonal botanical corner arrangements */}
+          <img
+            src="/assets/book/luthra-magnolia-tree.webp"
+            alt=""
+            aria-hidden="true"
+            className="intro-botanical-img intro-botanical-img--tr"
+          />
+          <img
+            src="/assets/book/pasricha-blossom-tree.webp"
+            alt=""
+            aria-hidden="true"
+            className="intro-botanical-img intro-botanical-img--bl"
+          />
 
           <div className="musicbox-stage-wrap">
             <div className="musicbox-spotlight" aria-hidden="true" />
