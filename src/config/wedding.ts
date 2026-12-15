@@ -280,13 +280,13 @@ export const WEDDING_CONFIG: WeddingConfig = {
     openingHeightVh: 450,
   },
   countdown: {
-    weddingIso: '2027-02-28T11:30:00+05:30',
+    weddingIso: '2027-02-28T00:00:00+05:30',
     dateLabel: '28 FEBRUARY 2027',
-    timeLabel: '11:30 AM',
+    timeLabel: '',
     ceremonyLabel: 'WEDDING CEREMONY',
     venueDisplay: 'The Hills Kasauli, Kasauli',
     countdownWindowDays: 90,
-    demoNotice: 'Wedding date provisionally set to 2027 — confirm year with client',
+    demoNotice: '',
   },
   families: {
     brideFamily: {

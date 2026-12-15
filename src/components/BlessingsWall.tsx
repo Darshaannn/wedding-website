@@ -8,40 +8,81 @@ interface BlessingItem {
   message: string;
   likes: number;
   liked?: boolean;
+  isSample?: boolean;
 }
 
-const INITIAL_BLESSINGS: BlessingItem[] = [
+const SAMPLE_BLESSINGS: BlessingItem[] = [
   {
-    id: 'b1',
-    author: 'Aaji & Ajoba',
+    id: 'sample-1',
+    author: 'Chacha & Chachi',
+    relation: 'Family',
+    message: 'Wishing you both a lifetime of happiness and togetherness.',
+    likes: 0,
+    isSample: true,
+  },
+  {
+    id: 'sample-2',
+    author: 'Mama & Mami',
+    relation: 'Family',
+    message: 'May your journey be filled with endless love and laughter.',
+    likes: 0,
+    isSample: true,
+  },
+  {
+    id: 'sample-3',
+    author: 'Bua & Fufaji',
+    relation: 'Family',
+    message: 'Wishing you a beautiful beginning and a lifetime of cherished memories.',
+    likes: 0,
+    isSample: true,
+  },
+  {
+    id: 'sample-4',
+    author: 'Mausa & Mausi',
+    relation: 'Family',
+    message: 'May your love grow stronger with every passing day.',
+    likes: 0,
+    isSample: true,
+  },
+  {
+    id: 'sample-5',
+    author: 'Dada & Dadi',
     relation: 'Grandparents',
-    message:
-      'May your home always be filled with warmth, laughter, and the timeless grace of togetherness.',
-    likes: 12,
+    message: 'Our blessings are always with you both.',
+    likes: 0,
+    isSample: true,
   },
   {
-    id: 'b2',
-    author: 'Kaka & Kaku',
+    id: 'sample-6',
+    author: 'Nana & Nani',
+    relation: 'Grandparents',
+    message: 'May your home always be filled with love and happiness.',
+    likes: 0,
+    isSample: true,
+  },
+  {
+    id: 'sample-7',
+    author: 'Uncle & Aunty',
     relation: 'Family',
-    message:
-      'Watching you both walk this winding road together is our greatest joy. Wishing you a lifetime of love.',
-    likes: 9,
+    message: 'Wishing you a wonderful married life.',
+    likes: 0,
+    isSample: true,
   },
   {
-    id: 'b3',
-    author: 'Rohan & Meera',
-    relation: 'Close Friends',
-    message:
-      'From college coffee dates to the mandap at The Hills Kasauli—cannot wait to dance at your Sangeet!',
-    likes: 15,
-  },
-  {
-    id: 'b4',
-    author: 'Mavshi & Kaka',
+    id: 'sample-8',
+    author: 'Cousins',
     relation: 'Family',
-    message:
-      'May every step you take together be blessed with peace, prosperity, and endless smiles.',
-    likes: 7,
+    message: "Here's to endless adventures, laughter and beautiful memories together.",
+    likes: 0,
+    isSample: true,
+  },
+  {
+    id: 'sample-9',
+    author: 'Friends',
+    relation: 'Friends',
+    message: 'Cheers to your forever!',
+    likes: 0,
+    isSample: true,
   },
 ];
 
@@ -52,9 +93,9 @@ export function BlessingsWall() {
   const [blessings, setBlessings] = useState<BlessingItem[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as BlessingItem[]) : INITIAL_BLESSINGS;
+      return saved ? (JSON.parse(saved) as BlessingItem[]) : [];
     } catch {
-      return INITIAL_BLESSINGS;
+      return [];
     }
   });
 
@@ -114,7 +155,7 @@ export function BlessingsWall() {
     window.setTimeout(() => setToast(''), 5000);
   };
 
-  const featured = blessings.slice(0, 4);
+  const featured = [...blessings, ...SAMPLE_BLESSINGS].slice(0, 10);
 
   return (
     <section

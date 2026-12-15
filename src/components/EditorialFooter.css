@@ -92,7 +92,7 @@
   font-family: var(--font-editorial);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(3rem, 12.2vw, 13.5rem);
+  font-size: clamp(1.8rem, 6.2vw, 6.4rem);
   line-height: 0.85;
   letter-spacing: -0.01em;
   background: linear-gradient(135deg, #c9a99a 0%, #dfc4b7 48%, #b08d7e 100%);
@@ -111,7 +111,7 @@
   }
 
   .footer-names {
-    font-size: clamp(2.5rem, 12.5vw, 4.8rem);
+    font-size: clamp(1.6rem, 7.2vw, 3rem);
     white-space: normal;
     line-height: 0.95;
   }

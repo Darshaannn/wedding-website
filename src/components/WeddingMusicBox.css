@@ -75,10 +75,16 @@
   transform: translateX(-120%);
   pointer-events: none;
   z-index: 3;
+  animation: wmbAmbientSheen 9s ease-in-out infinite;
 }
 
-.wmb-container.is-winding .wmb-frame-sheen {
-  animation: wmbSheenSweep 2.2s ease-in-out forwards;
+.wmb-container.is-revealing .wmb-frame-sheen {
+  animation: wmbSheenSweep 2.4s 0.6s ease-in-out forwards;
+}
+
+.wmb-container.is-paused .wmb-frame-sheen,
+.wmb-container.is-paused .wmb-candle-glow {
+  animation-play-state: paused;
 }
 
 @keyframes wmbSheenSweep {
@@ -86,6 +92,15 @@
     transform: translateX(-120%);
   }
   100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes wmbAmbientSheen {
+  0%, 75%, 100% {
+    transform: translateX(-120%);
+  }
+  92% {
     transform: translateX(120%);
   }
 }
@@ -107,8 +122,22 @@
   object-fit: cover;
   display: block;
   opacity: 1;
-  transition: transform 0.25s ease-out;
-  will-change: transform;
+}
+
+.wmb-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.wmb-video.is-ready {
+  opacity: 1;
 }
 
 .wmb-ambient-glow {
@@ -124,11 +153,82 @@
   transition: opacity 0.6s ease;
 }
 
-.wmb-container.is-winding .wmb-ambient-glow {
+.wmb-container.is-revealing .wmb-ambient-glow {
   opacity: 1;
 }
 
-/* Interactive Winding Key Button (>= 44x44 hit target) */
+/* Subtle localized candlelight flicker on lanterns */
+.wmb-candle-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 72%, rgba(255, 214, 140, 0.14) 0%, transparent 18%),
+    radial-gradient(circle at 78% 72%, rgba(255, 214, 140, 0.14) 0%, transparent 18%);
+  pointer-events: none;
+  animation: wmbCandleFlicker 3.6s ease-in-out infinite;
+}
+
+@keyframes wmbCandleFlicker {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Ornamental Theatre Panels (mounted only during active reveal) */
+.wmb-curtains {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.wmb-curtain {
+  width: 50%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(20, 45, 37, 0.05) 0px,
+      rgba(20, 45, 37, 0) 14px
+    ),
+    linear-gradient(180deg, #faf3e4 0%, #eadbc0 100%);
+  border-bottom: 2px solid #c3a064;
+  box-shadow: inset 0 0 24px rgba(139, 109, 56, 0.22);
+}
+
+.wmb-curtain--left {
+  border-right: 1px solid #c3a064;
+  animation: wmbCurtainLeft 1.5s 0.45s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.wmb-curtain--right {
+  border-left: 1px solid #c3a064;
+  animation: wmbCurtainRight 1.5s 0.45s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes wmbCurtainLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-102%);
+  }
+}
+
+@keyframes wmbCurtainRight {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(102%);
+  }
+}
+
+/* Interactive Winding Key Button */
 .wmb-key-btn {
   position: absolute;
   right: -34px;
@@ -174,12 +274,12 @@
   transition: transform 0.25s ease;
 }
 
-.wmb-key-btn:hover .wmb-key-bow {
+.wmb-key-btn:hover:not(:disabled) .wmb-key-bow {
   transform: scale(1.06);
 }
 
-.wmb-container.is-winding .wmb-key-bow {
-  animation: wmbKeyWind 2.4s cubic-bezier(0.35, 0.1, 0.25, 1) forwards;
+.wmb-container.is-revealing .wmb-key-bow {
+  animation: wmbKeyWind 2.6s cubic-bezier(0.35, 0.1, 0.25, 1) forwards;
 }
 
 @keyframes wmbKeyWind {
@@ -242,7 +342,7 @@
   transition: box-shadow 0.4s ease;
 }
 
-.wmb-container.is-winding .wmb-plate {
+.wmb-container.is-revealing .wmb-plate {
   box-shadow:
     inset 0 1px 2px rgba(255, 255, 255, 0.95),
     0 0 14px rgba(195, 160, 100, 0.55);
@@ -273,13 +373,49 @@
   z-index: 1;
 }
 
+/* Discoverable Replay Control */
+.wmb-replay-wrap {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 .wmb-magic-cue {
-  margin: 0.65rem 0 0;
+  margin: 0;
   font-family: var(--font-editorial-display, 'Cormorant Garamond', serif);
   font-style: italic;
   font-size: 0.92rem;
   letter-spacing: 0.04em;
-  color: rgba(247, 239, 223, 0.72);
+  color: rgba(247, 239, 223, 0.75);
+}
+
+.wmb-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 1.15rem;
+  background: rgba(247, 239, 223, 0.05);
+  border: 1px solid rgba(195, 160, 100, 0.55);
+  color: #f7efdf;
+  font-family: var(--font-ui, 'Jost', sans-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.wmb-replay-btn:hover:not(:disabled) {
+  background: rgba(195, 160, 100, 0.16);
+  border-color: #c3a064;
+}
+
+.wmb-replay-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 @media (max-width: 768px) {
@@ -305,7 +441,9 @@
   .wmb-img,
   .wmb-frame-sheen,
   .wmb-key-bow,
-  .wmb-ambient-glow {
+  .wmb-ambient-glow,
+  .wmb-candle-glow,
+  .wmb-curtain {
     animation: none !important;
     transition: none !important;
   }

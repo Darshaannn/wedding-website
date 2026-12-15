@@ -407,3 +407,39 @@
     animation: none !important;
   }
 }
+
+/* --- Refined Music Toggle Pill on Screen 01 --- */
+.musicbox-music-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.45rem 1.25rem;
+  border: 1px solid rgba(195, 160, 100, 0.75);
+  border-radius: 999px;
+  background-color: rgba(20, 45, 37, 0.06);
+  color: #142d25;
+  font-family: var(--font-ui, 'Jost', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.musicbox-music-btn::before {
+  content: '♪';
+  color: #681e2d;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.musicbox-music-btn:hover,
+.musicbox-music-btn:focus-visible {
+  background-color: rgba(195, 160, 100, 0.18);
+  border-color: #c3a064;
+  transform: translateY(-1px);
+  outline: none;
+}
