@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { WEDDING_CONFIG } from '../config/wedding';
+import { getInitialGuestName } from '../utils/guestName';
 import { submitRsvp, type RsvpResult } from '../services/rsvpService';
 import { CeremonyIllustration } from './CeremonyIllustration';
 import './LagnapatrikaRsvp.css';
@@ -12,7 +13,7 @@ export function LagnapatrikaRsvp() {
   const [isOpening, setIsOpening] = useState(false);
   const [stage, setStage] = useState<1 | 2 | 3>(1);
 
-  const [guestName, setGuestName] = useState('');
+  const [guestName, setGuestName] = useState(() => getInitialGuestName());
   const [side, setSide] = useState<'bride' | 'groom'>('bride');
   const [attending, setAttending] = useState<boolean>(true);
   const [selectedCeremonies, setSelectedCeremonies] = useState<string[]>(() =>

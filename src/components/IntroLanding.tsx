@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import { WEDDING_CONFIG } from '../config/wedding';
+import { getInitialGuestName } from '../utils/guestName';
 import { WeddingMusicBox } from './WeddingMusicBox';
 import './IntroLanding.css';
 
@@ -143,6 +144,14 @@ export function IntroLanding({
               <p className="musicbox-kicker" lang="hi">
                 सादर आमंत्रण
               </p>
+              {getInitialGuestName() && (
+                <div className="musicbox-guest-greeting">
+                  <p className="musicbox-guest-dear">Dear {getInitialGuestName()},</p>
+                  <p className="musicbox-guest-invite">
+                    With hearts full of happiness, we invite you to celebrate our forever.
+                  </p>
+                </div>
+              )}
               <h1 className="musicbox-names">
                 {couple.bride}
                 <span className="musicbox-amp">&amp;</span>

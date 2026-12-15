@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getInitialGuestName } from '../utils/guestName';
 import './BlessingsWall.css';
 
 interface BlessingItem {
@@ -102,7 +103,7 @@ export function BlessingsWall() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [showAllModal, setShowAllModal] = useState(false);
   const [selectedNote, setSelectedNote] = useState<BlessingItem | null>(null);
-  const [author, setAuthor] = useState('');
+  const [author, setAuthor] = useState(() => getInitialGuestName());
   const [relation, setRelation] = useState('');
   const [message, setMessage] = useState('');
   const [toast, setToast] = useState('');

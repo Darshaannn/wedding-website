@@ -145,12 +145,14 @@ export function BloomingCountdown() {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
+      'PRODID:-//Shivya & Pranav Wedding//EN',
       'BEGIN:VEVENT',
+      'UID:shivya-pranav-wedding-20270228@wedding-website',
       `SUMMARY:${bride} & ${groom} — ${ceremonyLabel}`,
-      'DTSTART:20270228T060000Z',
-      'DTEND:20270228T100000Z',
+      'DTSTART;VALUE=DATE:20270228',
+      'DTEND;VALUE=DATE:20270301',
       `LOCATION:${venueDisplay}`,
-      `DESCRIPTION:${demoNotice}`,
+      `DESCRIPTION:Join us in celebrating the wedding of ${bride} & ${groom} at ${venueDisplay}.`,
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');

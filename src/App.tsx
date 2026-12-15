@@ -112,11 +112,11 @@ export function App() {
         <div
           style={{
             position: 'fixed',
-            top: '1.25rem',
-            left: '1.25rem',
+            top: 'max(1rem, env(safe-area-inset-top))',
+            left: 'max(1rem, env(safe-area-inset-left))',
             zIndex: 45,
             display: 'flex',
-            gap: '0.5rem',
+            gap: '0.55rem',
           }}
         >
         <button
@@ -125,31 +125,49 @@ export function App() {
           aria-expanded={menuOpen}
           aria-label="Toggle section navigation"
           style={{
-            padding: '0.42rem 0.85rem',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.45rem',
+            padding: '0.5rem 1.05rem',
+            borderRadius: '999px',
             fontFamily: 'var(--font-ui)',
             fontSize: '0.68rem',
+            fontWeight: 500,
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
             color: '#F7EFDF',
-            border: '1px solid rgba(195, 160, 100, 0.45)',
-            backgroundColor: 'rgba(16, 11, 10, 0.55)',
+            border: '1px solid rgba(195, 160, 100, 0.65)',
+            backgroundColor: 'rgba(20, 45, 37, 0.88)',
+            backdropFilter: 'blur(8px)',
+            boxShadow: '0 6px 18px rgba(0, 0, 0, 0.25)',
+            cursor: 'pointer',
           }}
         >
+          <span aria-hidden="true" style={{ color: '#C3A064', fontSize: '0.8rem' }}>
+            {menuOpen ? '✕' : '≡'}
+          </span>
           Menu
         </button>
         <button
           type="button"
-          onClick={() => scrollToSection('rsvp')}
+          onClick={() => {
+            setMenuOpen(false);
+            scrollToSection('rsvp');
+          }}
           aria-label="Jump to RSVP"
           style={{
-            padding: '0.42rem 0.85rem',
+            padding: '0.5rem 1.05rem',
+            borderRadius: '999px',
             fontFamily: 'var(--font-ui)',
             fontSize: '0.68rem',
+            fontWeight: 500,
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
-            color: '#F7EFDF',
-            border: '1px solid rgba(195, 160, 100, 0.45)',
-            backgroundColor: 'rgba(16, 11, 10, 0.55)',
+            color: '#142D25',
+            border: '1px solid #C3A064',
+            backgroundColor: '#F7EFDF',
+            boxShadow: '0 6px 18px rgba(0, 0, 0, 0.22)',
+            cursor: 'pointer',
           }}
         >
           RSVP
@@ -159,28 +177,48 @@ export function App() {
       {menuOpen && (
         <nav
           aria-label="Section navigation"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setMenuOpen(false);
+          }}
           style={{
             position: 'fixed',
-            top: '3.6rem',
-            left: '1.25rem',
+            top: 'calc(max(1rem, env(safe-area-inset-top)) + 2.9rem)',
+            left: 'max(1rem, env(safe-area-inset-left))',
             zIndex: 46,
+            minWidth: '240px',
             backgroundColor: 'rgba(20, 45, 37, 0.96)',
-            border: '1px solid #C3A064',
-            padding: '0.75rem 1rem',
+            backdropFilter: 'blur(12px)',
+            border: '1px solid rgba(195, 160, 100, 0.65)',
+            borderRadius: '10px',
+            padding: '1rem 1.2rem',
+            boxShadow: '0 20px 48px rgba(0, 0, 0, 0.42)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '0.55rem',
+            gap: '0.2rem',
           }}
         >
+          <div
+            style={{
+              fontFamily: 'var(--font-editorial-display, "Cormorant Garamond", serif)',
+              fontSize: '0.72rem',
+              letterSpacing: '0.28em',
+              color: '#C3A064',
+              paddingBottom: '0.55rem',
+              marginBottom: '0.35rem',
+              borderBottom: '1px solid rgba(195, 160, 100, 0.28)',
+            }}
+          >
+            {WEDDING_CONFIG.couple.monogram} · CHAPTERS
+          </div>
           {[
             ['where-it-all-started', 'Where It All Started'],
             ['book-of-forever', 'The Book of Forever'],
             ['road-to-forever', 'The Road to Forever'],
             ['wedding-countdown', 'Countdown'],
             ['rsvp', 'RSVP & Venue'],
-            ['wedding-edition', 'The Wedding Edition'],
-            ['blessings-wall', 'Blessings Wall'],
-          ].map(([id, label]) => (
+            ['wedding-edition', 'The Forever Times'],
+            ['blessings-wall', 'Tree of Blessings'],
+          ].map(([id, label], idx) => (
             <button
               key={id}
               type="button"
@@ -189,14 +227,30 @@ export function App() {
                 scrollToSection(id);
               }}
               style={{
+                display: 'flex',
+                alignItems: 'baseline',
+                gap: '0.65rem',
                 textAlign: 'left',
-                fontFamily: 'var(--font-ui)',
-                fontSize: '0.75rem',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
+                padding: '0.42rem 0.25rem',
+                fontFamily: 'var(--font-editorial-display, "Cormorant Garamond", serif)',
+                fontSize: '1.05rem',
+                letterSpacing: '0.02em',
                 color: '#F7EFDF',
+                background: 'transparent',
+                border: 'none',
+                cursor: 'pointer',
               }}
             >
+              <span
+                style={{
+                  fontFamily: 'var(--font-ui)',
+                  fontSize: '0.62rem',
+                  letterSpacing: '0.12em',
+                  color: '#C3A064',
+                }}
+              >
+                0{idx + 1}
+              </span>
               {label}
             </button>
           ))}

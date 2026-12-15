@@ -443,3 +443,28 @@
   transform: translateY(-1px);
   outline: none;
 }
+
+/* --- Personalized ?guest= Greeting on Screen 01 --- */
+.musicbox-guest-greeting {
+  margin: 0.45rem auto 0.6rem;
+  max-width: 34ch;
+  text-align: center;
+}
+
+.musicbox-guest-dear {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-editorial-display, 'Cormorant Garamond', serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+  color: #681e2d;
+  word-break: break-word;
+}
+
+.musicbox-guest-invite {
+  margin: 0;
+  font-family: var(--font-editorial-display, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+  line-height: 1.45;
+  color: rgba(20, 45, 37, 0.85);
+}

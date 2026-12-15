@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { WEDDING_CONFIG } from '../config/wedding';
+import { getInitialGuestName } from '../utils/guestName';
 import './WeddingEdition.css';
 
 interface PersonalityConfig {
@@ -110,7 +111,7 @@ function fitTextLines(
 }
 
 export function WeddingEdition() {
-  const [guestName, setGuestName] = useState('');
+  const [guestName, setGuestName] = useState(() => getInitialGuestName());
   const [selectedId, setSelectedId] = useState<string>(PERSONALITIES[0].id);
   const [isExporting, setIsExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
